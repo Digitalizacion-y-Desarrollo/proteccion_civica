@@ -34,6 +34,13 @@ final class DiagnosticoEstadisticasModel
         )->get()->getRowArray() ?? [];
     }
 
+    public function indicadores(array $f): array
+    {
+        return $this->base($f)->join('diagnostico_indicadores i', 'i.encuesta_id=e.id')
+            ->select('i.indicador, COUNT(*) cantidad, SUM(i.valor) total, AVG(i.valor) promedio, MIN(i.valor) minimo, MAX(i.valor) maximo', false)
+            ->groupBy('i.indicador')->get()->getResultArray();
+    }
+
     public function municipios(array $f): array
     {
         return $this->base($f)->select(

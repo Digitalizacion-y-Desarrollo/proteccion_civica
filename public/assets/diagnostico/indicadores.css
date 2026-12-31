@@ -1,0 +1,61 @@
+.indicadores-intro {
+    border-top: 1px solid #e4e9e6;
+    margin-top: 2.25rem;
+    padding-top: 2rem;
+}
+
+.indicadores-grupo {
+    min-width: 0;
+    margin: 1.25rem 0 0;
+    padding: 1.5rem;
+    border: 1px solid #e0e8e3;
+    border-radius: 12px;
+    background: #f8faf9;
+}
+
+.indicadores-leyenda {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: #234b40;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.indicadores-descripcion {
+    margin: .35rem 0 1.25rem;
+    color: #66756e;
+    font-size: .9rem;
+}
+
+.indicadores-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1.5rem;
+}
+
+.indicador-campo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.indicador-campo .form-label {
+    margin-bottom: .5rem;
+    line-height: 1.4;
+}
+
+.indicador-campo .input-group-text {
+    max-width: 48%;
+    color: #53675d;
+    background: #edf2ef;
+    font-size: .85rem;
+    white-space: normal;
+}
+
+@media (max-width: 767.98px) {
+    .indicadores-grupo { padding: 1.15rem; }
+    .indicadores-grid { grid-template-columns: 1fr; gap: 1.1rem; }
+}

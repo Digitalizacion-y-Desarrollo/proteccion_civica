@@ -31,8 +31,30 @@ $(function () {
     function color(level) {
         return ({ 'Crítico':'#b45555', 'Bajo':'#ce8750', 'Intermedio':'#bc955c', 'Avanzado':'#6d9c7c', 'Consolidado':'#18443b', 'Sin evaluación aplicable':'#a9aeab', 'Sin datos':'#e5e9e6' })[level] || '#7a8c7f';
     }
+    function filtrarIndicadores() {
+        const consulta = String($('#est-buscar-indicador').val() || '').trim().toLocaleLowerCase('es-MX');
+        const $filas = $('#est-indicadores tr');
+        let visibles = 0;
+        $filas.each(function () {
+            const coincide = $(this).text().toLocaleLowerCase('es-MX').includes(consulta);
+            this.hidden = !coincide;
+            if (coincide) visibles++;
+        });
+        $('#est-indicadores-vacio').prop('hidden', visibles !== 0);
+        $('#est-indicadores-conteo').text('Mostrando ' + visibles + ' de ' + $filas.length + ' indicadores');
+    }
     function render(d) {
         data = d;
+        const $indicadores = $('#est-indicadores').empty();
+        (d.indicadores || []).forEach(function (indicador) {
+            const $row = $('<tr>');
+            [indicador.etiqueta, indicador.unidad, indicador.cantidad, indicador.total, indicador.promedio, indicador.minimo, indicador.maximo].forEach(function (value, index) {
+                const text = value === null || value === undefined ? 'Sin datos' : (index >= 3 ? Number(value).toLocaleString('es-MX', { maximumFractionDigits: 2 }) : value);
+                $('<td>').text(text).appendTo($row);
+            });
+            $indicadores.append($row);
+        });
+        filtrarIndicadores();
         const r = d.resumen;
         let $p = $('#est-participacion').empty(), $c = $('#est-cumplimiento').empty();
         card($p, 'Encuestas contestadas', r.encuestas);
@@ -80,6 +102,7 @@ $(function () {
         }
     }
     $('#est-unidad').on('change', chartLevels);
+    $('#est-buscar-indicador').on('input', filtrarIndicadores);
     $('#est-estado').on('change', function () {
         if (geoRequest) geoRequest.abort();
         const estado = $(this).val(), $municipio = $('#est-municipio').empty().append($('<option>').val('').text('Todos')).prop('disabled', true);

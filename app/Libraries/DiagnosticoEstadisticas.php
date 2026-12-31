@@ -100,12 +100,20 @@ final class DiagnosticoEstadisticas
             $observaciones['respuestas'][$row['respuesta']] = ($observaciones['respuestas'][$row['respuesta']] ?? 0) + $n;
             $observaciones['componentes'][$row['componente']] = ($observaciones['componentes'][$row['componente']] ?? 0) + $n;
         }
+        $indicadores = array_column($model->indicadores($f), null, 'indicador');
+        $metricas = [];
+        foreach (\App\Config\DiagnosticoIndicadores::CAMPOS as $clave => [$etiqueta, $unidad]) {
+            $row = $indicadores[$clave] ?? [];
+            $metricas[] = ['etiqueta' => $etiqueta, 'unidad' => $unidad, 'cantidad' => (int) ($row['cantidad'] ?? 0),
+                'total' => $row['total'] ?? null, 'promedio' => $row['promedio'] ?? null,
+                'minimo' => $row['minimo'] ?? null, 'maximo' => $row['maximo'] ?? null];
+        }
         return [
             'filtros' => $f, 'version' => ['id' => $id, 'version' => $version['version'], 'nombre' => $version['nombre']],
             'resumen' => $resumen, 'componentes' => $componentes,
             'niveles' => ['encuesta' => $nivelesEncuesta, 'municipio' => $nivelesMunicipio],
             'sugerencias' => DiagnosticoCalculo::sugerencias($componentes, $criterios),
-            'observaciones' => $observaciones, 'no_vinculadas' => $model->noVinculadas(),
+            'observaciones' => $observaciones, 'no_vinculadas' => $model->noVinculadas(), 'indicadores' => $metricas,
         ];
     }
 

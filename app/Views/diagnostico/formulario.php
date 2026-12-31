@@ -15,6 +15,7 @@ $tipoEtiqueta = strtoupper((string) ($config['tipo'] ?? 'provisional')) === 'OFI
     <title>Diagnóstico Municipal de Justicia Cívica</title>
     <link rel="stylesheet" href="<?= esc(base_url('assets/vendor/bootstrap/css/bootstrap.min.css'), 'attr') ?>">
     <?= view('diagnostico/_estilo') ?>
+    <link rel="stylesheet" href="<?= esc(base_url('assets/diagnostico/indicadores.css'), 'attr') ?>">
 </head>
 
 <body>
@@ -80,6 +81,32 @@ $tipoEtiqueta = strtoupper((string) ($config['tipo'] ?? 'provisional')) === 'OFI
                             <div class="col-md-4"><label for="fecha_aplicacion" class="form-label">Fecha de aplicación</label><input type="date" class="form-control" name="fecha_aplicacion" id="fecha_aplicacion"></div>
                             <div class="col-md-8"><label for="nombre_cargo" class="form-label">Nombre y cargo de quien responde</label><input type="text" class="form-control" name="nombre_cargo" id="nombre_cargo" maxlength="300"></div>
                         </div>
+                        <div class="indicadores-intro">
+                            <div class="eyebrow text-muted">INFORMACIÓN DEL JUZGADO</div>
+                            <h3 class="h5 mb-1">Infraestructura, personal y operación</h3>
+                            <p class="text-muted mb-0" id="indicadores-ayuda">Completa todos los indicadores. Si no cuentan con algún recurso, espacio o personal, o no tienen registros, escribe <strong>0</strong> en el campo correspondiente.</p>
+                        </div>
+                        <?php
+                        $gruposIndicadores = [
+                            ['Infraestructura y espacios', 'Sedes, superficies y capacidad de atención.', ['sedes', 'superficie_total', 'superficie_justicia', 'salas_audiencia', 'salas_mediacion', 'espacios_atencion', 'capacidad_espera', 'capacidad_resguardo']],
+                            ['Personal', 'Personas adscritas y funciones del juzgado.', ['personal_total', 'jueces_civicos', 'secretarios', 'facilitadores', 'medicos', 'psicologos_trabajadores', 'policias_procesales', 'administrativos']],
+                            ['Equipamiento y presupuesto', 'Recursos disponibles para Justicia Cívica.', ['equipos_computo', 'camaras', 'presupuesto']],
+                            ['Actividad y atención', 'Volumen de trabajo y tiempo de atención.', ['infracciones_promedio', 'conflictos_promedio', 'audiencias_promedio', 'mediaciones_anuales', 'tiempo_espera']],
+                        ];
+                        foreach ($gruposIndicadores as $grupo): ?>
+                            <fieldset class="indicadores-grupo" aria-describedby="indicadores-ayuda">
+                                <legend class="indicadores-leyenda"><?= esc($grupo[0]) ?></legend>
+                                <p class="indicadores-descripcion"><?= esc($grupo[1]) ?></p>
+                                <div class="indicadores-grid">
+                                    <?php foreach ($grupo[2] as $clave): [$etiqueta, $unidad, $decimal] = \App\Config\DiagnosticoIndicadores::CAMPOS[$clave]; ?>
+                                        <div class="indicador-campo">
+                                            <label class="form-label" for="indicador-<?= esc($clave, 'attr') ?>"><?= esc($etiqueta) ?> <span aria-hidden="true">*</span></label>
+                                            <div class="input-group"><input class="form-control" type="number" id="indicador-<?= esc($clave, 'attr') ?>" name="indicadores[<?= esc($clave, 'attr') ?>]" min="0" max="999999999" step="<?= $decimal ? '0.01' : '1' ?>" required aria-describedby="unidad-<?= esc($clave, 'attr') ?>"><span class="input-group-text" id="unidad-<?= esc($clave, 'attr') ?>"><?= esc($unidad) ?></span></div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </fieldset>
+                        <?php endforeach; ?>
                         <div class="notice mt-4"><strong>Antes de comenzar</strong>
                             <p class="mb-0 mt-1">Selecciona una respuesta por pregunta. No aplica requiere justificación obligatoria; en las demás respuestas la evidencia u observaciones es opcional. Las observaciones capturadas se conservan para respaldar el diagnóstico. <strong>No incluyas datos personales sensibles innecesarios.</strong> No cierres la página hasta recibir el folio.</p>
                         </div>

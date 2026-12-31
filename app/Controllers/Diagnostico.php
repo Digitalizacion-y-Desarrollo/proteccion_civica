@@ -250,6 +250,14 @@ class Diagnostico extends BaseController
             $lista = (new DiagnosticoTerritorio())->municipios($estado);
             if (!isset($lista[$mun])) throw new InvalidArgumentException('Municipio no válido para esa entidad.');
             if (!is_array($d['r'] ?? null) || !is_array($d['j'] ?? [])) throw new InvalidArgumentException('Respuestas no válidas.');
+            $indicadoresEntrada = $d['indicadores'] ?? null;
+            if (!is_array($indicadoresEntrada) || array_diff(array_keys($indicadoresEntrada), array_keys(\App\Config\DiagnosticoIndicadores::CAMPOS))) throw new InvalidArgumentException('Indicadores no válidos.');
+            $indicadores = [];
+            foreach (\App\Config\DiagnosticoIndicadores::CAMPOS as $clave => [$etiqueta, $unidad, $decimal]) {
+                $valor = $this->numeroOpcional($indicadoresEntrada[$clave] ?? null, $decimal);
+                if ($valor === null) throw new InvalidArgumentException('Completa el indicador: ' . $etiqueta . '.');
+                $indicadores[$clave] = $valor;
+            }
             $observaciones = $d['j'] ?? [];
             $calc = DiagnosticoCalculo::calcular($config['bloques'],$d['r'],$observaciones,$config['criterios'] ?? null);
             $fecha = date('Y-m-d H:i:s');
@@ -298,6 +306,9 @@ class Diagnostico extends BaseController
         try {
             if (!$db->table('diagnostico_encuestas')->insert($row)) throw new \RuntimeException('No se guardó la encuesta.');
             $id = $db->insertID();
+            foreach ($indicadores as $clave => $valor) {
+                if (!$db->table('diagnostico_indicadores')->insert(['encuesta_id' => $id, 'indicador' => $clave, 'valor' => $valor])) throw new \RuntimeException('No se guardó el indicador.');
+            }
             foreach ($calc['resultados'] as $r) {
                 if (!$db->table('diagnostico_resultados')->insert(['encuesta_id'=>$id]+$r)) throw new \RuntimeException('No se guardó el componente.');
             }
