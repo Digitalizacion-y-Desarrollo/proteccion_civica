@@ -73,6 +73,8 @@ $cantidadTexto = static fn (int $cantidad, string $singular, string $plural): st
                 <dt class="col-md-4">Conflictos mensuales promedio</dt><dd class="col-md-8"><?= $v($encuesta['conflictos_mensuales']) ?></dd>
                 <dt class="col-md-4">Fecha de aplicación</dt><dd class="col-md-8"><?= $v($encuesta['fecha_aplicacion']) ?></dd>
                 <dt class="col-md-4">Quien respondió</dt><dd class="col-md-8"><?= $v($encuesta['nombre_cargo']) ?></dd>
+                <dt class="col-md-4">Correo electrónico de contacto</dt><dd class="col-md-8"><?= $v($encuesta['correo_contacto'] ?? null) ?></dd>
+                <dt class="col-md-4">Número de contacto</dt><dd class="col-md-8"><?= $v($encuesta['telefono_contacto'] ?? null) ?></dd>
                 <dt class="col-md-4">Versión</dt><dd class="col-md-8"><?= $v($encuesta['version']) ?></dd>
                 <dt class="col-md-4">Fecha de registro (UTC)</dt><dd class="col-md-8"><?= $v($encuesta['fecha_registro']) ?></dd>
                 <dt class="col-md-4">Encuestas consideradas</dt><dd class="col-md-8"><?= $v($cantidad) ?> en este folio</dd>

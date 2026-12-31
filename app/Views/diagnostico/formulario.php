@@ -75,6 +75,8 @@ $tipoEtiqueta = strtoupper((string) ($config['tipo'] ?? 'provisional')) === 'OFI
                             <div class="col-md-6"><label for="titular_area" class="form-label">Titular del área</label><input type="text" class="form-control" name="titular_area" id="titular_area" maxlength="200"></div>
                             <div class="col-md-4"><label for="fecha_aplicacion" class="form-label">Fecha de aplicación</label><input type="date" class="form-control" name="fecha_aplicacion" id="fecha_aplicacion"></div>
                             <div class="col-md-8"><label for="nombre_cargo" class="form-label">Nombre y cargo de quien responde</label><input type="text" class="form-control" name="nombre_cargo" id="nombre_cargo" maxlength="300"></div>
+                            <div class="col-md-6"><label for="correo_contacto" class="form-label">Correo electrónico de contacto</label><input type="email" class="form-control" name="correo_contacto" id="correo_contacto" maxlength="254" autocomplete="email"></div>
+                            <div class="col-md-6"><label for="telefono_contacto" class="form-label">Número de contacto</label><input type="tel" class="form-control" name="telefono_contacto" id="telefono_contacto" maxlength="30" autocomplete="tel"></div>
                         </div>
                         <div class="indicadores-intro">
                             <div class="eyebrow text-muted">INFORMACIÓN DEL JUZGADO</div>

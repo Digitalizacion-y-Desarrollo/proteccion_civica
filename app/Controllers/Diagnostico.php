@@ -287,6 +287,8 @@ class Diagnostico extends BaseController
             if ($db->fieldExists('modulo_justificaciones', 'diagnostico_encuestas')) {
                 $row['modulo_justificaciones'] = 1;
             }
+            $correoContacto = $this->texto($d['correo_contacto'] ?? null, 254);
+            if ($correoContacto !== null && !filter_var($correoContacto, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('El correo electrónico de contacto no es válido.');
             $row += [
                 'poblacion_total' => $this->numeroOpcional($d['poblacion_total'] ?? null),
                 'presidente_municipal' => $this->texto($d['presidente_municipal'] ?? null, 200),
@@ -299,6 +301,8 @@ class Diagnostico extends BaseController
                 'conflictos_mensuales' => $this->numeroOpcional($d['conflictos_mensuales'] ?? null, true),
                 'fecha_aplicacion' => $this->fechaOpcional($d['fecha_aplicacion'] ?? null),
                 'nombre_cargo' => $this->texto($d['nombre_cargo'] ?? null, 300),
+                'correo_contacto' => $correoContacto,
+                'telefono_contacto' => $this->texto($d['telefono_contacto'] ?? null, 30),
             ];
         } catch (InvalidArgumentException $e) { return $this->json(['error'=>$e->getMessage()],422); }
         catch (Throwable $e) { log_message('error','Diagnóstico validación: {msg}',['msg'=>$e->getMessage()]); return $this->json(['error'=>'No fue posible validar el formulario. Intenta de nuevo.'],503); }
