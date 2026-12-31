@@ -27,7 +27,7 @@ $cantidadTexto = static fn (int $cantidad, string $singular, string $plural): st
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Folio <?= $v($encuesta['id']) ?> | Concentrado</title>
     <link rel="stylesheet" href="<?= esc(base_url('assets/vendor/bootstrap/css/bootstrap.min.css'), 'attr') ?>">
-    <link rel="stylesheet" href="<?= esc(base_url('assets/diagnostico/estilo.css'), 'attr') ?>">
+    <?= view('diagnostico/_estilo') ?>
 </head>
 <body>
     <header class="topbar">

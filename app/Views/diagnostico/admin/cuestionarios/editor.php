@@ -27,7 +27,7 @@ $json = json_encode($payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON
     <meta name="csrf-token" content="<?= $attr(csrf_hash()) ?>">
     <title><?= $e($version['nombre'] ?: 'Cuestionario') ?> · <?= $e($version['version'] ?? 'sin versión') ?> | Cuestionarios</title>
     <link rel="stylesheet" href="<?= $attr(base_url('assets/vendor/bootstrap/css/bootstrap.min.css')) ?>">
-    <link rel="stylesheet" href="<?= $attr(base_url('assets/diagnostico/estilo.css')) ?>">
+    <?= view('diagnostico/_estilo') ?>
 </head>
 <body>
     <header class="topbar">

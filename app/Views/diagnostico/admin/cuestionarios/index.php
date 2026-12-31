@@ -12,7 +12,7 @@ $e = static fn ($valor): string => esc((string) $valor);
     <meta name="csrf-token" content="<?= $attr(csrf_hash()) ?>">
     <title>Cuestionarios | Justicia Cívica</title>
     <link rel="stylesheet" href="<?= $attr(base_url('assets/vendor/bootstrap/css/bootstrap.min.css')) ?>">
-    <link rel="stylesheet" href="<?= $attr(base_url('assets/diagnostico/estilo.css')) ?>">
+    <?= view('diagnostico/_estilo') ?>
 </head>
 <body>
     <header class="topbar">

@@ -9,7 +9,7 @@ $valorFiltro = static fn (string $clave): string => (string) ($filtros[$clave] ?
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Justificaciones y observaciones | Justicia Cívica</title>
     <link rel="stylesheet" href="<?= esc(base_url('assets/vendor/bootstrap/css/bootstrap.min.css'), 'attr') ?>">
-    <link rel="stylesheet" href="<?= esc(base_url('assets/diagnostico/estilo.css'), 'attr') ?>">
+    <?= view('diagnostico/_estilo') ?>
 </head>
 <body>
     <header class="topbar">

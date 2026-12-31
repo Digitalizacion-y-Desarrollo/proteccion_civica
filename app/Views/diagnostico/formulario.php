@@ -14,7 +14,7 @@ $tipoEtiqueta = strtoupper((string) ($config['tipo'] ?? 'provisional')) === 'OFI
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Diagnóstico Municipal de Justicia Cívica</title>
     <link rel="stylesheet" href="<?= esc(base_url('assets/vendor/bootstrap/css/bootstrap.min.css'), 'attr') ?>">
-    <link rel="stylesheet" href="<?= esc(base_url('assets/diagnostico/estilo.css'), 'attr') ?>">
+    <?= view('diagnostico/_estilo') ?>
 </head>
 
 <body>

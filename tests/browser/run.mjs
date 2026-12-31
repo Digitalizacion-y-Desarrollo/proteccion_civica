@@ -73,9 +73,11 @@ try {
 
     await test('inicio de sesión y catálogo AJAX', async () => {
         await page.goto(`${origin}/diagnostico`);
+        assert.match(await page.locator('link[href*="/diagnostico/estilo.css"]').getAttribute('href'), /estilo\.css\?v=\d+$/);
         assert.equal(await page.locator('.institutional-logos img').count(), 2);
         assert.equal(await page.locator('.institutional-logos img').evaluateAll(images =>
             images.every(image => image.complete && image.naturalWidth > 0)), true);
+        assert.ok(await page.locator('.institutional-logo-conferencia').evaluate(image => image.getBoundingClientRect().width <= 68));
         await page.locator('#usuario').fill('aplicante_navegador');
         await page.locator('#password').fill(appPassword);
         await page.getByRole('button', { name: 'Ingresar al cuestionario' }).click();
