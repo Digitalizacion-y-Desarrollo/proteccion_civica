@@ -2,7 +2,9 @@
 namespace App\Controllers;
 
 use App\Libraries\DiagnosticoCalculo;
+use App\Libraries\DiagnosticoConfig;
 use App\Libraries\DiagnosticoTerritorio;
+use App\Libraries\DiagnosticoVersiones;
 use InvalidArgumentException;
 use Throwable;
 
@@ -10,14 +12,68 @@ class Diagnostico extends BaseController
 {
     private function autorizado(): bool { return session()->get('diagnostico_auth') === true; }
     private function json(array $data, int $status = 200) { return $this->response->setStatusCode($status)->setJSON($data + ['csrf'=>csrf_hash()]); }
-    private function config(): array
+
+    /**
+     * Obtiene la versión publicada desde la base de datos y verifica su integridad.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function versionPublicada(): ?array
     {
-        $raw = file_get_contents(APPPATH.'Config/diagnostico_preguntas.json');
-        $config = json_decode($raw,true,512,JSON_THROW_ON_ERROR);
-        // Aísla cambios incluso si se olvida incrementar la versión visible.
-        $config['version'] .= '-'.substr(hash('sha256',$raw),0,12);
-        return $config;
+        $version = (new DiagnosticoVersiones())->activa();
+        if (! $version || ! is_array($version['configuracion'])) {
+            return null;
+        }
+        $hash = DiagnosticoConfig::hash($version['configuracion']);
+        if (! hash_equals((string) $version['hash_configuracion'], $hash)) {
+            log_message('error', 'Diagnóstico: la versión publicada no supera la verificación de integridad.');
+            return null;
+        }
+
+        return $version;
     }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function capturaValida(string $token): ?array
+    {
+        $db = db_connect();
+        $captura = $db->table('diagnostico_capturas')->where('token', $token)->get()->getRowArray();
+        if (! $captura) {
+            return null;
+        }
+        if (empty($captura['expira_en']) || strtotime((string) $captura['expira_en']) < time()) {
+            return null;
+        }
+        $version = $db->table('diagnostico_versiones')->where('id', (int) $captura['version_id'])->get()->getRowArray();
+        if (! $version || ! in_array($version['estado'], ['publicado', 'archivado'], true)) {
+            return null;
+        }
+        if (! is_string($captura['hash_configuracion'])
+            || ! hash_equals((string) $version['hash_configuracion'], (string) $captura['hash_configuracion'])
+            || (string) $captura['version'] !== (string) $version['version']) {
+            return null;
+        }
+        try {
+            $config = is_array($version['configuracion'])
+                ? $version['configuracion']
+                : json_decode((string) $version['configuracion'], true, 512, JSON_THROW_ON_ERROR);
+        } catch (Throwable) {
+            return null;
+        }
+        if (! is_array($config)) {
+            return null;
+        }
+        $hash = DiagnosticoConfig::hash($config);
+        if (! hash_equals((string) $version['hash_configuracion'], $hash)) {
+            return null;
+        }
+        $version['configuracion'] = $config;
+
+        return ['captura' => $captura, 'version' => $version];
+    }
+
     public function index()
     {
         if ($this->autorizado()) return redirect()->to(site_url('diagnostico/formulario'));
@@ -44,12 +100,51 @@ class Diagnostico extends BaseController
             session()->set('diagnostico_draft_scope', bin2hex(random_bytes(16)));
         }
         $this->response->setHeader('Cache-Control','no-store');
-        $config = $this->config();
-        $token = bin2hex(random_bytes(32));
-        $tokens = session()->get('diagnostico_tokens') ?? [];
-        $tokens[$token] = $config['version'];
-        session()->set('diagnostico_tokens',array_slice($tokens,-10,null,true));
-        return view('diagnostico/formulario',['config'=>$config,'token'=>$token,'estados'=>DiagnosticoTerritorio::estados()]);
+        try {
+            $version = $this->versionPublicada();
+            if (! $version) {
+                return view('diagnostico/no_disponible', [
+                    'mensaje' => 'El instrumento se encuentra temporalmente no disponible. No hay una versión publicada vigente; contacta a la institución responsable.',
+                ]);
+            }
+            $config = $version['configuracion'];
+            $token = bin2hex(random_bytes(32));
+            $limites = DiagnosticoConfig::limites();
+            $ahora = date('Y-m-d H:i:s');
+            $expira = date('Y-m-d H:i:s', time() + 60 * $limites['vigenciaCapturaMinutos']);
+            $db = db_connect();
+            $db->table('diagnostico_capturas')->insert([
+                'token' => $token,
+                'version_id' => (int) $version['id'],
+                'version' => (string) $version['version'],
+                'hash_configuracion' => (string) $version['hash_configuracion'],
+                'emitida_en' => $ahora,
+                'expira_en' => $expira,
+                'encuesta_id' => null,
+            ]);
+            $tokens = session()->get('diagnostico_tokens') ?? [];
+            $tokens[$token] = [
+                'version_id' => (int) $version['id'],
+                'version' => (string) $version['version'],
+                'hash' => (string) $version['hash_configuracion'],
+                'expires_at' => $expira,
+            ];
+            session()->set('diagnostico_tokens', array_slice($tokens, -20, null, true));
+            return view('diagnostico/formulario', [
+                'config' => $config,
+                'versionRow' => $version,
+                'token' => $token,
+                'estados' => DiagnosticoTerritorio::estados(),
+                'preview' => false,
+                'municipiosUrl' => site_url('diagnostico/municipios'),
+                'previewAcciones' => '',
+            ]);
+        } catch (Throwable $e) {
+            log_message('error', 'Diagnóstico formulario: {msg}', ['msg' => $e->getMessage()]);
+            return view('diagnostico/no_disponible', [
+                'mensaje' => 'El instrumento se encuentra temporalmente no disponible. Intenta nuevamente más tarde.',
+            ]);
+        }
     }
     public function municipios($estado)
     {
@@ -73,14 +168,14 @@ class Diagnostico extends BaseController
             if ($row) {
                 return $this->json([
                     'registrado'=>true,
-                    'folio'=>$row['id'],
+                    'folio'=>(int)$row['id'],
                     'estado'=>$row['estado'],
                     'municipio'=>$row['municipio'],
                     'fecha_registro'=>$row['fecha_registro'],
                 ]);
             }
-            $tokens = session()->get('diagnostico_tokens') ?? [];
-            return $this->json(['registrado'=>false,'reintento'=>isset($tokens[$token]) && $tokens[$token] === $this->config()['version']]);
+            $reintento = $this->capturaValida($token) !== null;
+            return $this->json(['registrado'=>false,'reintento'=>$reintento]);
         } catch (Throwable $e) {
             log_message('error','Diagnóstico verificación de envío: {msg}',['msg'=>$e->getMessage()]);
             return $this->json(['error'=>'No se pudo verificar el envío. Intenta nuevamente.'],503);
@@ -131,24 +226,59 @@ class Diagnostico extends BaseController
         if (!$this->autorizado()) return $this->json(['error'=>'Inicia sesión nuevamente.'],401);
         $d = $this->request->getPost(); $token = $d['token'] ?? '';
         if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/D', $token)) return $this->json(['error'=>'Token no válido.'],422);
-        $tokens = session()->get('diagnostico_tokens') ?? [];
         $db = db_connect();
         // Reenvíos con el mismo folio no generan encuestas adicionales.
         $prev = $db->table('diagnostico_encuestas')->select('id,estado,municipio,fecha_registro')->where('token',$token)->get()->getRowArray();
         if ($prev) return $this->confirmacion($prev);
-        if (!isset($tokens[$token])) return $this->json(['error'=>'Formulario vencido. Abre uno nuevo.'],409);
-        $config = $this->config();
-        if ($tokens[$token] !== $config['version']) return $this->json(['error'=>'Cambió el cuestionario. Abre uno nuevo.'],409);
+
         try {
+            $referencia = $this->capturaValida($token);
+            if (! $referencia) {
+                $capturaExiste = $db->table('diagnostico_capturas')->where('token', $token)->countAllResults() > 0;
+                return $this->json([
+                    'error' => $capturaExiste
+                        ? 'La referencia de captura expiró o no supera la validación de integridad. Abre un nuevo formulario.'
+                        : 'Formulario vencido. Abre uno nuevo.',
+                ], 409);
+            }
+            $captura = $referencia['captura'];
+            $version = $referencia['version'];
+            $config = $version['configuracion'];
+
             $estado = $d['estado'] ?? ''; $mun = $d['municipio'] ?? '';
             if (!is_string($estado) || !isset(DiagnosticoTerritorio::estados()[$estado]) || !is_string($mun)) throw new InvalidArgumentException('Selecciona estado y municipio.');
             $lista = (new DiagnosticoTerritorio())->municipios($estado);
             if (!isset($lista[$mun])) throw new InvalidArgumentException('Municipio no válido para esa entidad.');
             if (!is_array($d['r'] ?? null) || !is_array($d['j'] ?? [])) throw new InvalidArgumentException('Respuestas no válidas.');
-            $calc = DiagnosticoCalculo::calcular($config['bloques'],$d['r'],$d['j'] ?? []);
-            $row = ['token'=>$token,'version'=>$config['version'],'cve_estado'=>$estado,'estado'=>DiagnosticoTerritorio::estados()[$estado],
+            $observaciones = $d['j'] ?? [];
+            $calc = DiagnosticoCalculo::calcular($config['bloques'],$d['r'],$observaciones,$config['criterios'] ?? null);
+            $fecha = date('Y-m-d H:i:s');
+            $justificaciones = [];
+            foreach ($config['bloques'] as $bloque) {
+                foreach ($bloque['preguntas'] as $pregunta) {
+                    $preguntaId = $pregunta['id'];
+                    $texto = $observaciones[$preguntaId] ?? null;
+                    if (!is_string($texto) || trim($texto) === '') continue;
+                    $justificaciones[] = [
+                        'componente' => $bloque['clave'],
+                        'nombre_componente' => $bloque['titulo'],
+                        'pregunta_id' => $preguntaId,
+                        'pregunta' => $pregunta['texto'],
+                        'respuesta' => $d['r'][$preguntaId],
+                        'justificacion' => trim($texto),
+                        'created_at' => $fecha,
+                    ];
+                }
+            }
+            $row = ['token'=>$token,'version'=>(string)$version['version'],'cve_estado'=>$estado,'estado'=>DiagnosticoTerritorio::estados()[$estado],
                 'cve_municipio'=>$mun,'municipio'=>$lista[$mun], 'puntos'=>$calc['puntos'],'maximo_aplicable'=>$calc['maximo_aplicable'],
-                'fecha_registro'=>date('Y-m-d H:i:s')];
+                'fecha_registro'=>$fecha];
+            if ($db->fieldExists('version_id', 'diagnostico_encuestas')) {
+                $row['version_id'] = (int) $version['id'];
+            }
+            if ($db->fieldExists('modulo_justificaciones', 'diagnostico_encuestas')) {
+                $row['modulo_justificaciones'] = 1;
+            }
             $row += [
                 'poblacion_total' => $this->numeroOpcional($d['poblacion_total'] ?? null),
                 'presidente_municipal' => $this->texto($d['presidente_municipal'] ?? null, 200),
@@ -171,19 +301,24 @@ class Diagnostico extends BaseController
             foreach ($calc['resultados'] as $r) {
                 if (!$db->table('diagnostico_resultados')->insert(['encuesta_id'=>$id]+$r)) throw new \RuntimeException('No se guardó el componente.');
             }
+            foreach ($justificaciones as $justificacion) {
+                if (!$db->table('diagnostico_justificaciones')->insert(['encuesta_id'=>$id]+$justificacion)) throw new \RuntimeException('No se guardó la justificación.');
+            }
+            $db->table('diagnostico_capturas')->where('token', $token)->update(['encuesta_id' => $id]);
             if (!$db->transStatus() || !$db->transCommit()) throw new \RuntimeException('Transacción fallida.');
             return $this->confirmacion(['id'=>$id]+$row);
         } catch (Throwable $e) {
             $db->transRollback();
             $prev = $db->table('diagnostico_encuestas')->select('id,estado,municipio,fecha_registro')->where('token',$token)->get()->getRowArray();
             if ($prev) return $this->confirmacion($prev);
-            log_message('error','Diagnóstico guardado: {msg}',['msg'=>$e->getMessage()]);
+            // No registramos el mensaje interno: podría incluir datos capturados por el aplicante.
+            log_message('error', 'Diagnóstico guardado: error interno al persistir la encuesta.');
             return $this->json(['error'=>'No se guardó la encuesta. Puedes reintentar sin duplicarla.'],500);
         }
     }
     private function confirmacion(array $row)
     {
-        return $this->json(['ok'=>true,'folio'=>$row['id'],'estado'=>$row['estado'],'municipio'=>$row['municipio'],'fecha_registro'=>$row['fecha_registro']]);
+        return $this->json(['ok'=>true,'folio'=>(int)$row['id'],'estado'=>$row['estado'],'municipio'=>$row['municipio'],'fecha_registro'=>$row['fecha_registro']]);
     }
     public function salir()
     {

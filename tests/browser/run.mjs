@@ -93,15 +93,39 @@ try {
         await page.setViewportSize({ width: 1280, height: 800 });
     });
 
-    await test('borrador, navegación y revisión sin puntuaciones', async () => {
+    await test('borrador, validación de No aplica, navegación y revisión sin puntuaciones', async () => {
         await page.locator('#next').click();
         const first = page.locator('section[data-step="1"] [data-question]').first();
-        await first.locator('input[value="si"]').check();
+        const second = page.locator('section[data-step="1"] [data-question]').nth(1);
+        await first.locator('input[value="na"]').check();
+        assert.equal(await first.locator('.observation-label-text').textContent(), 'Justificación obligatoria');
+        assert.match(await first.locator('.observation-requirement').textContent(), /Obligatorio/);
+        assert.equal(await first.locator('textarea').evaluate(element => element.required), true);
+        await page.locator('#next').click();
+        assert.equal(await page.locator('section[data-step="1"]').isVisible(), true);
+        assert.equal(await first.locator('.invalid-feedback').isVisible(), true);
+        assert.match(await first.locator('.invalid-feedback').textContent(), /justificación obligatoria/i);
+        assert.equal(await first.locator('textarea').evaluate(element => element.classList.contains('is-invalid')), true);
+        await first.locator('textarea').fill('No corresponde a este municipio ficticio.');
+        assert.equal(await first.locator('.invalid-feedback').isVisible(), false);
+
+        await second.locator('input[value="si"]').check();
+        assert.equal(await second.locator('.observation-label-text').textContent(), 'Evidencia u observaciones');
+        assert.match(await second.locator('.observation-requirement').textContent(), /opcional/);
+        assert.equal(await second.locator('textarea').evaluate(element => element.required), false);
+        await second.locator('textarea').fill('Evidencia opcional conservada en borrador.');
+
         await page.reload();
-        await page.waitForFunction(() => document.querySelector('#municipio')?.value === '01001');
+        await page.waitForFunction(() => document.querySelector('section[data-step="1"] [data-question] textarea')?.value === 'No corresponde a este municipio ficticio.');
         assert.equal(await page.locator('#estado').inputValue(), '01');
         assert.equal(await page.locator('#municipio').inputValue(), '01001');
-        assert.equal(await page.locator('section[data-step="1"] [data-question]').first().locator('input[value="si"]').isChecked(), true);
+        assert.equal(await first.locator('input[value="na"]').isChecked(), true);
+        assert.equal(await first.locator('textarea').inputValue(), 'No corresponde a este municipio ficticio.');
+        assert.equal(await first.locator('.observation-label-text').textContent(), 'Justificación obligatoria');
+        assert.equal(await first.locator('textarea').evaluate(element => element.required), true);
+        assert.equal(await second.locator('input[value="si"]').isChecked(), true);
+        assert.equal(await second.locator('textarea').inputValue(), 'Evidencia opcional conservada en borrador.');
+        assert.equal(await second.locator('.observation-label-text').textContent(), 'Evidencia u observaciones');
         for (let step = 1; step <= 10; step++) {
             const panel = page.locator(`section[data-step="${step}"]`);
             const questions = panel.locator('[data-question]');
@@ -131,9 +155,20 @@ try {
         assert.equal(await page.locator('#send').isEnabled(), true);
     });
 
-    await test('envío, confirmación y limpieza del borrador', async () => {
+    await test('envío, observaciones capturadas, confirmación y limpieza del borrador', async () => {
         const token = await page.locator('#survey [name="token"]').inputValue();
+        const requestPromise = page.waitForRequest(request =>
+            request.method() === 'POST' && request.url().includes('/diagnostico/guardar'));
         await page.locator('#send').click();
+        const request = await requestPromise;
+        const params = new URLSearchParams(request.postData() || '');
+        const observationKeys = [...params.keys()].filter(key => key.startsWith('j[')).sort();
+        assert.deepEqual(observationKeys, ['j[p001]', 'j[p002]']);
+        assert.equal(params.get('j[p001]'), 'No corresponde a este municipio ficticio.');
+        assert.equal(params.get('j[p002]'), 'Evidencia opcional conservada en borrador.');
+        for (const [key, value] of params.entries()) {
+            if (key.startsWith('j[')) assert.notEqual(value.trim(), '');
+        }
         await page.getByRole('heading', { name: '¡Cuestionario registrado exitosamente!' }).waitFor();
         assert.match(await page.locator('#folio').textContent(), /^\d+$/);
         assert.equal(await page.locator('#done-municipio').textContent(), 'Aguascalientes');
@@ -160,6 +195,59 @@ try {
         await page.locator('#admin-rows a').first().click();
         await page.getByRole('heading', { name: 'Resultados por componente' }).waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+        for (const heading of ['Datos generales', 'Concentrado de resultados', 'Justificaciones y observaciones', 'Validación administrativa']) {
+            assert.equal(await page.locator('section.panel h2', { hasText: heading }).count() > 0, true);
+        }
+        const observationsSection = page.locator('#justificaciones-observaciones');
+        assert.match(await observationsSection.textContent(), /No corresponde a este municipio ficticio\./);
+        assert.match(await observationsSection.textContent(), /Evidencia opcional conservada en borrador\./);
+        assert.equal(await observationsSection.getByText('No aplica', { exact: true }).count() > 0, true);
+        assert.equal(await observationsSection.getByText('Sí', { exact: true }).count() > 0, true);
+        await observationsSection.locator('a.btn').click();
+        await page.getByRole('heading', { name: 'Justificaciones y observaciones', level: 1 }).waitFor();
+        await page.locator('#justificaciones-rows tr').first().waitFor();
+        await page.waitForFunction(() => document.querySelector('#ind-total-observaciones')?.textContent === '2');
+        assert.equal(await page.locator('#ind-total-observaciones').textContent(), '2');
+        assert.equal(await page.locator('#ind-total-na').textContent(), '1');
+        assert.equal(await page.locator('#ind-total-si').textContent(), '1');
+        assert.equal(await page.locator('#ind-total-parcial').textContent(), '0');
+        assert.equal(await page.locator('#ind-total-no').textContent(), '0');
+        const tableText = await page.locator('#justificaciones-rows').textContent();
+        assert.match(tableText, /No corresponde a este municipio ficticio\./);
+        assert.match(tableText, /Evidencia opcional conservada en borrador\./);
+        await page.locator('#jf-respuesta').selectOption('na');
+        await page.waitForFunction(() => document.querySelectorAll('#justificaciones-rows tr').length === 1
+            && document.querySelector('#ind-total-observaciones')?.textContent === '1');
+        assert.equal(await page.locator('#ind-total-na').textContent(), '1');
+        assert.equal(await page.locator('#ind-total-si').textContent(), '0');
+        assert.match(await page.locator('#justificaciones-rows').textContent(), /No corresponde a este municipio ficticio\./);
+        await page.locator('#jf-respuesta').selectOption('');
+        await page.waitForFunction(() => document.querySelectorAll('#justificaciones-rows tr').length === 2);
+        await page.setViewportSize({ width: 390, height: 844 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+        await page.setViewportSize({ width: 1280, height: 800 });
+    });
+    await test('crear y guardar cuestionario, vista previa aislada', async () => {
+        await page.goto(`${origin}/diagnostico/admin/cuestionarios`);
+        await page.locator('#cuestionarios-rows tr').first().waitFor();
+        await page.locator('#btn-abrir-crear').click();
+        await page.locator('#crear-nombre').fill('Versión navegador');
+        await page.locator('#crear-version').fill('navegador-1');
+        await page.locator('#crear-guardar').click();
+        await page.waitForURL(/cuestionarios\/editar\/\d+$/);
+        await page.locator('#btn-agregar-componente').click();
+        await page.locator('#componente-titulo').fill('Componente de prueba');
+        await page.locator('#btn-agregar-pregunta').click();
+        await page.locator('#btn-guardar').click();
+        await page.waitForResponse(response => response.url().includes('/cuestionarios/guardar/') && response.request().method() === 'POST' && response.ok());
+        const preview = await context.newPage();
+        const previewUrl = await page.locator('#btn-vista-previa').getAttribute('href');
+        await preview.goto(previewUrl);
+        assert.equal(await preview.locator('#survey').getAttribute('data-preview'), '1');
+        assert.match(await preview.locator('body').innerText(), /vista previa/i);
+        await preview.close();
+        await page.reload();
+        assert.equal(await page.locator('#componente-titulo').inputValue(), 'Componente de prueba');
     });
     await test('sin errores de JavaScript en el navegador', async () => {
         assert.deepEqual(pageErrors, []);

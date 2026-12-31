@@ -4,6 +4,7 @@ use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\FeatureTestTrait;
 
 require_once __DIR__ . '/../_support/DatabaseGuard.php';
+require_once __DIR__ . '/../_support/DiagnosticoTestSeed.php';
 
 final class DiagnosticoGuardarValidationTest extends CIUnitTestCase
 {
@@ -19,30 +20,28 @@ final class DiagnosticoGuardarValidationTest extends CIUnitTestCase
         DatabaseGuard::assertIsolated($this->testDb);
         $this->prefix = $this->testDb->getPrefix();
         $this->testDb->setPrefix('');
-        $this->testDb->query('CREATE TABLE diagnostico_encuestas (id INTEGER PRIMARY KEY AUTOINCREMENT, token TEXT UNIQUE, version TEXT, cve_estado TEXT, estado TEXT, cve_municipio TEXT, municipio TEXT, puntos INTEGER, maximo_aplicable INTEGER, fecha_registro TEXT, poblacion_total INTEGER, presidente_municipal TEXT, dependencia_responsable TEXT, titular_area TEXT, numero_juzgados INTEGER, numero_jueces INTEGER, horario_funcionamiento TEXT, infracciones_mensuales TEXT, conflictos_mensuales TEXT, fecha_aplicacion TEXT, nombre_cargo TEXT)');
-        $this->testDb->query('CREATE TABLE diagnostico_resultados (encuesta_id INTEGER, componente TEXT, nombre_componente TEXT, preguntas_total INTEGER, puntos INTEGER, maximo_aplicable INTEGER)');
+        DiagnosticoTestSeed::crearEsquemaFormulario($this->testDb);
     }
 
     protected function tearDown(): void
     {
         $this->testDb->resetTransStatus();
-        $this->testDb->query('DROP TABLE IF EXISTS diagnostico_resultados');
-        $this->testDb->query('DROP TABLE IF EXISTS diagnostico_encuestas');
+        DiagnosticoTestSeed::borrarEsquemaFormulario($this->testDb);
         $this->testDb->setPrefix($this->prefix);
         parent::tearDown();
     }
 
     private function payload(): array
     {
-        $raw = file_get_contents(APPPATH . 'Config/diagnostico_preguntas.json');
-        $config = json_decode($raw, true);
-        $version = $config['version'] . '-' . substr(hash('sha256', $raw), 0, 12);
+        $config = DiagnosticoTestSeed::configuracion();
+        $versionRow = DiagnosticoTestSeed::versionPublicada($this->testDb);
         $answers = [];
         foreach ($config['bloques'] as $bloque) {
             foreach ($bloque['preguntas'] as $pregunta) $answers[$pregunta['id']] = 'si';
         }
         $token = str_repeat('b', 64);
-        $this->withSession(['diagnostico_auth'=>true,'diagnostico_tokens'=>[$token=>$version]]);
+        DiagnosticoTestSeed::captura($this->testDb, $token, $versionRow);
+        $this->withSession(['diagnostico_auth'=>true,'diagnostico_tokens'=>[$token=>['version'=>$config['version']]]]);
         return ['token'=>$token,'estado'=>'01','municipio'=>'01001','r'=>$answers,'j'=>[],csrf_token()=>csrf_hash()];
     }
 

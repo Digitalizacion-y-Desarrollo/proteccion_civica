@@ -7,6 +7,10 @@ $(function () {
     const $questions = $form.find('[data-question]');
     const last = $panels.length - 1;
     const csrfName = $form.data('csrf-name');
+    const preview = String($form.data('preview') || '0') === '1';
+    const version = String($form.data('version') || '');
+    const versionHash = String($form.data('version-hash') || '');
+    const draftScope = String($form.data('draft-scope') || '');
 
     let current = 0;
     let unlocked = 0;
@@ -39,12 +43,18 @@ $(function () {
             if (pendingMunicipio && !fields.some(item => item.name === 'municipio')) {
                 fields.push({ name: 'municipio', value: pendingMunicipio });
             }
+            const captureToken = String($form.find('[name="token"]').val() || '');
             const draft = {
                 step: current,
                 unlocked: unlocked,
                 fields: fields,
-                pendingSubmission: pendingSubmission,
-                token: $form.find('[name="token"]').val(),
+                pendingSubmission: preview ? false : pendingSubmission,
+                token: captureToken,
+                captureToken: captureToken,
+                version: version,
+                versionHash: versionHash,
+                draftScope: draftScope,
+                preview: preview,
                 savedAt: new Date().toISOString()
             };
 
@@ -84,13 +94,22 @@ $(function () {
             return;
         }
 
+        if (
+            String(draft.version || '') !== version ||
+            String(draft.versionHash || '') !== versionHash ||
+            String(draft.draftScope || '') !== draftScope ||
+            Boolean(draft.preview) !== preview
+        ) {
+            return;
+        }
+
         restoring = true;
         const fields = draft.fields;
         const estado = fields.find(item => item.name === 'estado');
         const municipio = fields.find(item => item.name === 'municipio');
         pendingMunicipio = municipio?.value || null;
 
-        pendingSubmission = draft.pendingSubmission === true && /^[a-f0-9]{64}$/.test(draft.token || '');
+        pendingSubmission = !preview && draft.pendingSubmission === true && /^[a-f0-9]{64}$/.test(draft.token || '');
         if (pendingSubmission) {
             $form.find('[name="token"]').val(draft.token);
         }
@@ -417,7 +436,7 @@ $(function () {
                 noAnswer
                     ? 'Selecciona una respuesta para la pregunta ' + number + '.'
                     : noJustification
-                        ? 'Escribe una justificación para la pregunta ' + number + '.'
+                        ? 'Captura la justificación obligatoria para la pregunta ' + number + '.'
                         : ''
             );
 
@@ -526,7 +545,7 @@ $(function () {
         $('#review-pending').text(total - answered);
         $('#review-complete').text(completedBlocks + ' de ' + last);
         $('#review-progress').text((total ? Math.round(100 * completeQuestions / total) : 0) + '% de captura');
-        $('#send').prop('disabled', completedBlocks !== last || saving || completed);
+        $('#send').prop('disabled', preview || completedBlocks !== last || saving || completed);
     }
 
     $('#review-blocks').on('click', '[data-review-step]', function () {
@@ -578,6 +597,10 @@ $(function () {
             index !== last
         );
 
+        if (preview) {
+            $('#send').text('Envío deshabilitado en vista previa');
+        }
+
         $('#step-label').text(
             'Paso ' + (index + 1) +
             ' de ' + $panels.length
@@ -600,14 +623,29 @@ $(function () {
     // CAMBIOS EN LAS RESPUESTAS
     // ==========================================
 
+    function updateObservationState($q) {
+        const na = $q.find('input[type=radio]:checked').val() === 'na';
+        const $label = $q.find('.observation-label');
+        const $textarea = $q.find('textarea');
+
+        $label.toggleClass('is-required', na);
+        $label.find('.observation-label-text').text(na ? 'Justificación obligatoria' : 'Evidencia u observaciones');
+        $label.find('.observation-requirement').text(na ? '* Obligatorio' : '(opcional)');
+        $textarea.prop('required', na).attr('aria-required', na ? 'true' : 'false');
+        $textarea.attr(
+            'placeholder',
+            na
+                ? 'Explica por qué no aplica. No incluyas datos personales sensibles innecesarios.'
+                : 'Describe evidencia u observaciones. No incluyas datos personales sensibles innecesarios.'
+        );
+    }
+
     $form.on('change', ':radio', function () {
 
         const $q = $(this).closest('[data-question]');
         const na = this.value === 'na';
 
-        $q.find('.na-required').toggleClass('d-none', !na);
-
-        $q.find('textarea').prop('required', na);
+        updateObservationState($q);
 
         $q.removeClass('error');
 
@@ -630,6 +668,11 @@ $(function () {
 
         if (this.value.trim()) {
             $(this).removeClass('is-invalid');
+            const $q = $(this).closest('[data-question]');
+            if ($q.find(':radio:checked').val() === 'na') {
+                $q.removeClass('error');
+                $q.find('.invalid-feedback').text('');
+            }
         }
     });
 
@@ -713,7 +756,7 @@ $(function () {
     let checkingSubmission = false;
 
     function verifySubmission(onUnregistered) {
-        if (checkingSubmission || completed) return;
+        if (preview || checkingSubmission || completed) return;
         checkingSubmission = true;
         const token = $form.find('[name="token"]').val();
 
@@ -741,6 +784,11 @@ $(function () {
     $form.on('submit', function (event) {
 
         event.preventDefault();
+
+        if (preview) {
+            notice('La vista previa es de solo lectura: el envío está deshabilitado y no se guardan respuestas.');
+            return;
+        }
 
         if (saving || completed || current !== last) {
             return;
@@ -779,11 +827,18 @@ $(function () {
         pendingSubmission = true;
         saveDraft();
 
+        const formData = $form.serializeArray().filter(function (item) {
+            if (!/^j\[/.test(item.name)) {
+                return true;
+            }
+            return String(item.value || '').trim() !== '';
+        });
+
         $.ajax({
 
             url: $form.attr('action'),
             method: 'POST',
-            data: $form.serialize(),
+            data: $.param(formData),
             dataType: 'json',
             timeout: 45000
 
@@ -843,6 +898,10 @@ $(function () {
     // ==========================================
     // INICIALIZAR FORMULARIO
     // ==========================================
+
+    $questions.each(function () {
+        updateObservationState($(this));
+    });
 
     restoring = true;
     show(0);

@@ -44,7 +44,7 @@ final class DiagnosticoAdminAccessTest extends CIUnitTestCase
         $db->setPrefix('');
         $encuestas = $db->prefixTable('diagnostico_encuestas');
         $resultados = $db->prefixTable('diagnostico_resultados');
-        $db->query("CREATE TABLE $encuestas (id INTEGER PRIMARY KEY, version TEXT, cve_estado TEXT, estado TEXT, cve_municipio TEXT, municipio TEXT, presidente_municipal TEXT, fecha_registro TEXT, puntos INTEGER, maximo_aplicable INTEGER, estado_validacion TEXT)");
+        $db->query("CREATE TABLE $encuestas (id INTEGER PRIMARY KEY, version TEXT, version_id INTEGER, cve_estado TEXT, estado TEXT, cve_municipio TEXT, municipio TEXT, presidente_municipal TEXT, fecha_registro TEXT, puntos INTEGER, maximo_aplicable INTEGER, estado_validacion TEXT)");
         $db->query("CREATE TABLE $resultados (encuesta_id INTEGER, componente TEXT, nombre_componente TEXT, puntos INTEGER, maximo_aplicable INTEGER)");
         try {
             $db->table('diagnostico_encuestas')->insertBatch([

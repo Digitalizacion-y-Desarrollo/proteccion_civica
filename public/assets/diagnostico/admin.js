@@ -29,14 +29,14 @@ $(function () {
                 const $body = $('#admin-rows').empty();
                 data.rows.forEach(function (row) {
                     const $tr = $('<tr>');
-                    [row.id, row.estado, row.municipio, row.presidente_municipal, row.fecha_registro,
+                    [row.id, row.estado, row.municipio, row.presidente_municipal, row.version, row.fecha_registro,
                         row.puntos, row.maximo_aplicable, percent(row.porcentaje), row.nivel,
                         row.estado_validacion === 'validado' ? 'Validado' : 'Pendiente'].forEach(value => cell($tr, value));
                     const $link = $('<a>', { class: 'btn btn-outline-secondary btn-sm', text: 'Ver detalle', href: $filters.data('detalle') + '/' + row.id });
                     $tr.append($('<td>').append($link));
                     $body.append($tr);
                 });
-                if (!data.rows.length) $body.append($('<tr>').append($('<td>', { colspan: 11, class: 'text-center text-muted py-4', text: 'No se encontraron encuestas.' })));
+                if (!data.rows.length) $body.append($('<tr>').append($('<td>', { colspan: 12, class: 'text-center text-muted py-4', text: 'No se encontraron encuestas.' })));
                 pages = data.pages;
                 $('#list-count').text(data.total + ' encuestas');
                 $('#page-label').text('Página ' + data.page + ' de ' + pages);

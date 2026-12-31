@@ -1,3 +1,11 @@
+<?php
+$preview = $preview ?? false;
+$municipiosUrl = $municipiosUrl ?? site_url('diagnostico/municipios');
+$previewAcciones = $previewAcciones ?? '';
+$versionRow = $versionRow ?? ['id' => 0, 'version' => $config['version'] ?? '', 'hash_configuracion' => ''];
+$draftScope = $preview ? 'preview-' . (int) ($versionRow['id'] ?? 0) : (string) session()->get('diagnostico_draft_scope');
+$tipoEtiqueta = strtoupper((string) ($config['tipo'] ?? 'provisional')) === 'OFICIAL' ? 'OFICIAL' : 'PROVISIONAL';
+?>
 <!doctype html>
 <html lang="es">
 
@@ -16,12 +24,19 @@
                 <div class="eyebrow">DIAGNÓSTICO MUNICIPAL</div>
                 <div class="brand-title">Justicia Cívica</div>
             </div>
-            <form method="post" action="<?= esc(site_url('diagnostico/salir'), 'attr') ?>"><?= csrf_field() ?><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
+            <?php if ($preview): ?>
+                <a class="btn btn-outline-light btn-sm" href="<?= esc(site_url('diagnostico/admin/cuestionarios/editar/' . (int) ($versionRow['id'] ?? 0)), 'attr') ?>">Volver al editor</a>
+            <?php else: ?>
+                <form method="post" action="<?= esc(site_url('diagnostico/salir'), 'attr') ?>"><?= csrf_field() ?><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
+            <?php endif; ?>
         </div>
     </header>
     <main class="container-xl py-4 py-lg-5">
+        <?php if ($preview): ?>
+            <div class="alert alert-warning" role="status"><strong>Vista previa administrativa.</strong> Estás revisando una versión del cuestionario sin publicar. La interacción es de prueba: no se guardan respuestas ni se crean encuestas y el envío está deshabilitado.</div>
+        <?php endif; ?>
         <div class="mb-4">
-            <div class="eyebrow text-muted">CUESTIONARIO PROVISIONAL</div>
+            <div class="eyebrow text-muted">CUESTIONARIO <?= esc($tipoEtiqueta) ?> · <?= esc((string) ($config['nombre'] ?? '')) ?></div>
             <h1 class="page-title">Diagnóstico Municipal de Justicia Cívica</h1>
             <p class="text-muted mb-0">Completa los bloques de evaluación. Los resultados se concentran por municipio.</p>
         </div>
@@ -38,7 +53,7 @@
                 </div>
             </aside>
             <div class="col-lg-8 col-xl-9">
-                <form id="survey" action="<?= esc(site_url('diagnostico/guardar'), 'attr') ?>" method="post" novalidate data-municipios="<?= esc(site_url('diagnostico/municipios'), 'attr') ?>" data-envio="<?= esc(site_url('diagnostico/envio'), 'attr') ?>" data-version="<?= esc($config['version'], 'attr') ?>" data-draft-scope="<?= esc(session()->get('diagnostico_draft_scope'), 'attr') ?>" data-csrf-name="<?= esc(csrf_token(), 'attr') ?>"><?= csrf_field() ?><input type="hidden" name="token" value="<?= esc($token, 'attr') ?>">
+                <form id="survey" action="<?= esc($preview ? '#' : site_url('diagnostico/guardar'), 'attr') ?>" method="post" novalidate data-municipios="<?= esc($municipiosUrl, 'attr') ?>" data-envio="<?= esc(site_url('diagnostico/envio'), 'attr') ?>" data-version="<?= esc((string) ($versionRow['version'] ?? $config['version'] ?? ''), 'attr') ?>" data-version-hash="<?= esc((string) ($versionRow['hash_configuracion'] ?? ''), 'attr') ?>" data-draft-scope="<?= esc($draftScope, 'attr') ?>" data-preview="<?= $preview ? '1' : '0' ?>" data-csrf-name="<?= esc(csrf_token(), 'attr') ?>"><?= csrf_field() ?><input type="hidden" name="token" value="<?= esc($token, 'attr') ?>">
                     <section class="panel" data-step="0">
                         <div class="eyebrow text-muted">BLOQUE 01 · IDENTIFICACIÓN</div>
                         <h2>Datos generales</h2>
@@ -65,7 +80,7 @@
                             <div class="col-md-8"><label for="nombre_cargo" class="form-label">Nombre y cargo de quien responde</label><input type="text" class="form-control" name="nombre_cargo" id="nombre_cargo" maxlength="300"></div>
                         </div>
                         <div class="notice mt-4"><strong>Antes de comenzar</strong>
-                            <p class="mb-0 mt-1">Selecciona una respuesta por pregunta. No aplica requiere justificación. Esta versión conserva el concentrado y los campos de cierre, no las respuestas ni observaciones individuales. No cierres la página hasta recibir el folio.</p>
+                            <p class="mb-0 mt-1">Selecciona una respuesta por pregunta. No aplica requiere justificación obligatoria; en las demás respuestas la evidencia u observaciones es opcional. Las observaciones capturadas se conservan para respaldar el diagnóstico. <strong>No incluyas datos personales sensibles innecesarios.</strong> No cierres la página hasta recibir el folio.</p>
                         </div>
                     </section>
                     <?php $n = 0;
@@ -77,8 +92,8 @@
                                                                                                                                                                                         $n++; ?><fieldset class="question" data-question="<?= esc($id, 'attr') ?>">
                                     <legend><span class="question-num"><?= $n ?>.</span> <?= esc($p['texto']) ?></legend>
                                     <div class="options"><?php foreach (['si' => 'Sí', 'parcial' => 'Parcialmente', 'no' => 'No', 'na' => 'No aplica'] as $value => $label): ?><label class="choice"><input type="radio" name="r[<?= esc($id, 'attr') ?>]" value="<?= $value ?>" required><span><?= $label ?></span></label><?php endforeach; ?></div>
-                                    <div class="mt-3"><label class="form-label small" for="j-<?= esc($id, 'attr') ?>">Evidencia / observaciones <span class="na-required d-none">(obligatorio)</span></label><textarea class="form-control observation" id="j-<?= esc($id, 'attr') ?>" name="j[<?= esc($id, 'attr') ?>]" rows="2" maxlength="2000" placeholder="Anota una observación o justificación. No se conserva después del envío."></textarea></div>
-                                    <div class="invalid-feedback">Selecciona una respuesta y justifica No aplica.</div>
+                                    <div class="mt-3"><label class="form-label small observation-label" for="j-<?= esc($id, 'attr') ?>"><span class="observation-label-text">Evidencia u observaciones</span> <span class="observation-requirement text-muted">(opcional)</span></label><textarea class="form-control observation" id="j-<?= esc($id, 'attr') ?>" name="j[<?= esc($id, 'attr') ?>]" rows="2" maxlength="2000" placeholder="Describe evidencia u observaciones. No incluyas datos personales sensibles innecesarios."></textarea></div>
+                                    <div class="invalid-feedback">Selecciona una respuesta y, si eliges No aplica, escribe la justificación obligatoria.</div>
                                 </fieldset><?php endforeach; ?>
                         </section><?php endforeach; ?>
                     <section class="panel d-none" data-step="<?= count($config['bloques']) + 1 ?>">
@@ -98,7 +113,7 @@
                         </dl>
                         <h3 class="h6">Estado por bloque</h3>
                         <div id="review-blocks" class="review-blocks"></div>
-                        <div class="notice mt-4">Al enviar, las respuestas quedarán registradas y no podrán modificarse desde este formulario. Las observaciones individuales se utilizan para validar la captura y no se conservan.</div>
+                        <div class="notice mt-4">Al enviar, las respuestas quedarán registradas y no podrán modificarse desde este formulario. Las observaciones y justificaciones capturadas se conservarán de forma permanente para consulta administrativa. <strong>No incluyas datos personales sensibles innecesarios.</strong></div>
                     </section>
                     <div class="actions"><button class="btn btn-outline-secondary" type="button" id="back" disabled>Anterior</button><span id="step-label" class="text-muted small"></span><button class="btn btn-primary" type="button" id="next">Continuar</button><button class="btn btn-primary d-none" type="submit" id="send" disabled>Enviar encuesta</button></div>
                 </form>
@@ -112,7 +127,7 @@
             <div class="d-flex justify-content-center flex-wrap gap-2"><form method="post" action="<?= esc(site_url('diagnostico/salir'), 'attr') ?>"><?= csrf_field() ?><button class="btn btn-outline-secondary" type="submit">Finalizar y cerrar sesión</button></form><a id="new-survey" class="btn btn-primary" href="<?= esc(site_url('diagnostico/formulario'), 'attr') ?>">Registrar otra encuesta</a></div>
         </section>
     </main>
-    <footer class="container-xl py-4 small text-muted">Instrumento provisional · Versión <?= esc($config['version']) ?></footer>
+    <footer class="container-xl py-4 small text-muted">Instrumento <?= esc(strtolower($tipoEtiqueta)) ?> · Versión <?= esc((string) ($versionRow['version'] ?? $config['version'] ?? '')) ?> · Hash <?= esc(substr((string) ($versionRow['hash_configuracion'] ?? ''), 0, 12)) ?></footer>
     <script src="<?= esc(base_url('assets/vendor/jquery/jquery.min.js'), 'attr') ?>"></script>
     <script src="<?= esc(base_url('assets/diagnostico/formulario.js'), 'attr') ?>"></script>
 </body>

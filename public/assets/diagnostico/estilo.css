@@ -40,3 +40,82 @@
 .review-badge.incompleto { color: #885d21; background: #f7edd9; }
 .review-badge.pendiente { color: var(--gris-claro); background: #edf0ef; }
 .min-w-140 { min-width: 140px; }
+
+/* Menú y consulta de justificaciones */
+.admin-nav { display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 20px #18443b08; }
+.admin-nav-link { display: inline-flex; align-items: center; padding: .55rem .9rem; border-radius: 8px; color: var(--gris); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.admin-nav-link:hover, .admin-nav-link:focus-visible { color: var(--verde); background: #edf4f0; }
+.admin-nav-link.active { color: var(--verde); background: #e9f1ed; box-shadow: inset 3px 0 var(--ocre); }
+.metric-card { padding: 1rem 1.1rem; }
+.metric-label { display: block; color: var(--gris-claro); font-size: .78rem; font-weight: 600; line-height: 1.25; min-height: 2rem; }
+.metric-value { display: block; color: var(--verde); font-size: 1.85rem; font-weight: 750; line-height: 1.1; margin-top: .35rem; }
+.detail-nav { display: flex; flex-wrap: wrap; gap: .5rem .9rem; padding: 1rem 1.25rem; }
+.detail-nav a { color: var(--verde); font-size: .86rem; font-weight: 600; text-decoration: none; }
+.detail-nav a:hover, .detail-nav a:focus-visible { text-decoration: underline; }
+.response-badge { display: inline-block; border-radius: 999px; padding: .2rem .65rem; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.response-si { color: var(--verde); background: #e9f1ed; }
+.response-parcial { color: #885d21; background: #f7edd9; }
+.response-no { color: #8a3b3b; background: #f8e7e7; }
+.response-na { color: #4f5f6b; background: #e9eef2; }
+.response-otro { color: var(--gris-claro); background: #edf0ef; }
+.component-observations { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.component-observations-header { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; background: #f3f6f4; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.component-observations-header h3 { color: var(--verde); }
+.observation-item { padding: .9rem 1rem; border-top: 1px solid var(--line); }
+.observation-item:first-of-type { border-top: 0; }
+.observation-question { color: var(--gris); font-weight: 600; }
+.observation-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--gris); }
+.observaciones-table { min-width: 980px; }
+.observaciones-table td { vertical-align: top; }
+.empty-state { border: 1px dashed #c9d4ce; border-radius: 10px; background: #fafcfb; padding: 1.1rem 1.2rem; color: var(--gris-claro); }
+.empty-state strong { display: block; color: var(--verde); margin-bottom: .35rem; }
+.observation-label.is-required { color: #8a2f2f; }
+.observation-label.is-required .observation-requirement { color: #a52020; font-weight: 700; }
+.observation-label .observation-requirement { font-weight: 500; }
+@media (max-width: 575px) { .metric-value { font-size: 1.5rem; } .metric-label { font-size: .72rem; } }
+
+/* Módulo administrativo de cuestionarios y versiones */
+.min-w-0 { min-width: 0; }
+.badge-estado { display: inline-flex; align-items: center; border-radius: 999px; padding: .25rem .65rem; font-size: .75rem; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.badge-borrador { color: #7a5317; background: #f7edd9; }
+.badge-publicado { color: var(--verde); background: #e9f1ed; }
+.badge-archivado { color: #4f5f6b; background: #e9eef2; }
+.cuestionarios-table { min-width: 1120px; }
+.cuestionarios-table td { vertical-align: middle; }
+.cuestionario-desc { max-width: 300px; }
+.cuestionarios-acciones-cell { min-width: 300px; }
+.editor-acciones .btn { white-space: nowrap; }
+.editor-layout { align-items: flex-start; }
+.editor-sidebar { position: sticky; top: 1rem; }
+.editor-componentes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .45rem; }
+.editor-componente-item { border: 1px solid var(--line); border-radius: 9px; padding: .55rem .6rem; background: #fff; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.editor-componente-item:hover, .editor-componente-item:focus-visible { border-color: var(--verde); background: #f7faf8; outline: none; }
+.editor-componente-item.active { border-color: var(--verde); background: #edf4f0; box-shadow: inset 3px 0 var(--ocre); }
+.editor-componente-item.has-error { border-color: #b54747; background: #fbefef; }
+.editor-componente-item.dragging, .editor-pregunta-card.dragging { opacity: .5; }
+.editor-componente-item.drag-over, .editor-pregunta-card.drag-over { border-color: var(--ocre); box-shadow: 0 0 0 .2rem #bc955c40; }
+.editor-componente-titulo { font-size: .88rem; font-weight: 650; color: var(--gris); }
+.editor-componente-numero { color: var(--verde); font-weight: 750; }
+.editor-item-controles { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+.editor-drag-handle { color: var(--gris-claro); cursor: grab; font-size: .85rem; line-height: 1; user-select: none; padding: .1rem .15rem; }
+.editor-mini-btn { border: 1px solid #cbd5d0; background: #fff; color: var(--gris); border-radius: 6px; font-size: .74rem; line-height: 1; padding: .3rem .4rem; }
+.editor-mini-btn:hover, .editor-mini-btn:focus-visible { border-color: var(--verde); color: var(--verde); background: #edf4f0; }
+.editor-preguntas { display: flex; flex-direction: column; gap: .85rem; margin-top: .75rem; }
+.editor-pregunta-card { border: 1px solid var(--line); border-radius: 10px; padding: .85rem .95rem; background: #fff; }
+.editor-pregunta-card:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+.editor-pregunta-card.has-error { border-color: #b54747; background: #fbefef; }
+.editor-pregunta-numero { color: var(--verde); font-size: .82rem; font-weight: 750; }
+.field-error { color: #a52020; font-size: .78rem; font-weight: 600; margin-top: .25rem; min-height: 0; }
+.field-error:empty { display: none; }
+.editor-mover { min-width: 220px; }
+#editor-status { border: 1px solid transparent; font-size: .86rem; }
+#editor-errores ul { padding-left: 1.1rem; }
+@media (max-width: 991px) {
+    .editor-sidebar { position: static; }
+    .cuestionario-desc { max-width: 220px; }
+}
+@media (max-width: 575px) {
+    .editor-acciones { width: 100%; }
+    .editor-acciones .btn { flex: 1 1 auto; }
+    .editor-pregunta-card .editor-item-controles { width: 100%; }
+}

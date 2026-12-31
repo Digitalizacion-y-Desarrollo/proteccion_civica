@@ -4,6 +4,8 @@ use App\Libraries\DiagnosticoTerritorio;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\FeatureTestTrait;
 
+require_once __DIR__ . '/../_support/DiagnosticoTestSeed.php';
+
 final class DiagnosticoTerritorioTest extends CIUnitTestCase
 {
     use FeatureTestTrait;
@@ -55,6 +57,10 @@ final class DiagnosticoTerritorioTest extends CIUnitTestCase
 
     public function testFormularioIncluyeScopeDeBorradorYRutaProtegeElToken(): void
     {
+        $db = db_connect();
+        DiagnosticoTestSeed::crearEsquemaFormulario($db);
+        DiagnosticoTestSeed::versionPublicada($db);
+
         $response = $this->withSession(['diagnostico_auth' => true])
             ->get('diagnostico/formulario');
 

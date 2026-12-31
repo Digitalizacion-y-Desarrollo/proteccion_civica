@@ -190,6 +190,42 @@ class Database extends Config
         ],
     ];
 
+    /**
+     * Dedicated connection for MySQL integration tests.
+     *
+     * The database name is fixed to the isolated testing database. Credentials
+     * must be supplied through environment variables (database.testsMysql.*)
+     * and never committed to the repository.
+     *
+     * @var array<string, mixed>
+     */
+    public array $testsMysql = [
+        'DSN'          => '',
+        'hostname'     => '127.0.0.1',
+        'username'     => '',
+        'password'     => '',
+        'database'     => 'diagnostico_justicia_civica_testing',
+        'DBDriver'     => 'MySQLi',
+        'DBPrefix'     => '',
+        'pConnect'     => false,
+        'DBDebug'      => true,
+        'charset'      => 'utf8mb4',
+        'DBCollat'     => 'utf8mb4_unicode_ci',
+        'swapPre'      => '',
+        'encrypt'      => false,
+        'compress'     => false,
+        'strictOn'     => true,
+        'failover'     => [],
+        'port'         => 3306,
+        'numberNative' => false,
+        'foundRows'    => false,
+        'dateFormat'   => [
+            'date'     => 'Y-m-d',
+            'datetime' => 'Y-m-d H:i:s',
+            'time'     => 'H:i:s',
+        ],
+    ];
+
     public function __construct()
     {
         parent::__construct();
