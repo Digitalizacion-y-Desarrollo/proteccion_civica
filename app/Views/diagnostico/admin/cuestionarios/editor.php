@@ -39,6 +39,7 @@ $json = json_encode($payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON
             <form method="post" action="<?= $attr(site_url('diagnostico/admin/salir')) ?>"><?= csrf_field() ?><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
         </div>
     </header>
+    <?= view('diagnostico/_logos') ?>
     <main class="container-xl py-4 py-lg-5">
         <?= view('diagnostico/admin/_nav', ['activo' => 'cuestionarios']) ?>
         <a class="btn btn-link px-0 mb-2" href="<?= $attr($urls['lista'] ?? site_url('diagnostico/admin/cuestionarios')) ?>">← Volver a cuestionarios</a>

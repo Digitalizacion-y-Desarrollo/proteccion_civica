@@ -166,6 +166,7 @@ final class DiagnosticoAdmin extends BaseController
         }
         $mapa = $this->mapaCriteriosHistoricos();
         $aplicarRango = static function ($query, array $niveles) use ($nivel): void {
+            asort($niveles, SORT_NUMERIC);
             $anterior = null;
             foreach ($niveles as $nombre => $limite) {
                 if ($nivel === $nombre) {

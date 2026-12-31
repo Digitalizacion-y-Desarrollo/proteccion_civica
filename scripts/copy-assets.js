@@ -6,6 +6,8 @@ const assets = [
   ['bootstrap/dist/css/bootstrap.min.css', 'bootstrap/css/bootstrap.min.css'],
   ['bootstrap/dist/js/bootstrap.bundle.min.js', 'bootstrap/js/bootstrap.bundle.min.js'],
   ['jquery/dist/jquery.min.js', 'jquery/jquery.min.js'],
+  ['chart.js/dist/chart.umd.js', 'chartjs/chart.umd.js'],
+  ['gsap/dist/gsap.min.js', 'gsap/gsap.min.js'],
 ];
 
 for (const [source, destination] of assets) {

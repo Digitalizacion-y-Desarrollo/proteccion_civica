@@ -39,6 +39,7 @@ $cantidadTexto = static fn (int $cantidad, string $singular, string $plural): st
             <form method="post" action="<?= esc(site_url('diagnostico/admin/salir'), 'attr') ?>"><?= csrf_field() ?><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
         </div>
     </header>
+    <?= view('diagnostico/_logos') ?>
     <main class="container-xl py-4 py-lg-5">
         <a class="btn btn-link px-0 mb-3" href="<?= esc(site_url('diagnostico/admin'), 'attr') ?>">← Volver al concentrado</a>
         <?= view('diagnostico/admin/_nav', ['activo' => 'concentrado']) ?>

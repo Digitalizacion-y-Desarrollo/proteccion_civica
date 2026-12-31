@@ -24,6 +24,7 @@ $e = static fn ($valor): string => esc((string) $valor);
             <form method="post" action="<?= $attr(site_url('diagnostico/admin/salir')) ?>"><?= csrf_field() ?><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
         </div>
     </header>
+    <?= view('diagnostico/_logos') ?>
     <main class="container-xl py-4 py-lg-5">
         <?= view('diagnostico/admin/_nav', ['activo' => 'cuestionarios']) ?>
         <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">

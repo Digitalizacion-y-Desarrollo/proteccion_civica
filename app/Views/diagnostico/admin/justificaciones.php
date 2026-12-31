@@ -21,6 +21,7 @@ $valorFiltro = static fn (string $clave): string => (string) ($filtros[$clave] ?
             <form method="post" action="<?= esc(site_url('diagnostico/admin/salir'), 'attr') ?>"><?= csrf_field() ?><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
         </div>
     </header>
+    <?= view('diagnostico/_logos') ?>
     <main class="container-xl py-4 py-lg-5">
         <?= view('diagnostico/admin/_nav', ['activo' => 'justificaciones']) ?>
         <div class="mb-4">

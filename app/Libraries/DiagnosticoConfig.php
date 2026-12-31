@@ -234,7 +234,7 @@ final class DiagnosticoConfig
             throw new InvalidArgumentException('Las reglas de evaluación deben ser un objeto.');
         }
         $escala = $criterios['escala'] ?? null;
-        if (! is_array($escala) || $escala !== ['si' => 2, 'parcial' => 1, 'no' => 0, 'na' => 0]) {
+        if (! self::escalaValida($escala)) {
             throw new InvalidArgumentException('La escala de respuestas no es válida.');
         }
         if (($criterios['excluir_na'] ?? null) !== true) {
@@ -244,24 +244,19 @@ final class DiagnosticoConfig
         if (! is_array($niveles) || $niveles === [] || array_is_list($niveles)) {
             throw new InvalidArgumentException('Los niveles de evaluación no son válidos.');
         }
-        $anterior = -1;
-        $nombres = [];
+        $limitesVistos = [];
         foreach ($niveles as $nombre => $limite) {
             if (! is_string($nombre) || trim($nombre) === '' || mb_strlen($nombre) > 80) {
                 throw new InvalidArgumentException('Los niveles de evaluación contienen un nombre no válido.');
-            }
-            if (in_array($nombre, $nombres, true)) {
-                throw new InvalidArgumentException('Los niveles de evaluación están repetidos.');
             }
             if (! is_int($limite) && ! (is_string($limite) && preg_match('/^\d{1,3}$/D', $limite))) {
                 throw new InvalidArgumentException('Los niveles de evaluación contienen un límite no válido.');
             }
             $limite = (int) $limite;
-            if ($limite < 0 || $limite > 100 || $limite <= $anterior) {
-                throw new InvalidArgumentException('Los límites de los niveles deben ser crecientes entre 0 y 100.');
+            if ($limite < 0 || $limite > 100 || isset($limitesVistos[$limite])) {
+                throw new InvalidArgumentException('Los límites de los niveles deben ser distintos y estar entre 0 y 100.');
             }
-            $nombres[] = $nombre;
-            $anterior = $limite;
+            $limitesVistos[$limite] = true;
         }
         $umbral = $criterios['umbral_fortaleza'] ?? null;
         if (! is_int($umbral) && ! (is_string($umbral) && preg_match('/^\d{1,3}$/D', $umbral))) {
@@ -293,6 +288,7 @@ final class DiagnosticoConfig
         foreach ((array) $criterios['niveles'] as $nombre => $limite) {
             $niveles[(string) $nombre] = (int) $limite;
         }
+        asort($niveles, SORT_NUMERIC);
 
         return [
             'escala' => [
@@ -306,6 +302,15 @@ final class DiagnosticoConfig
             'umbral_fortaleza' => (int) $criterios['umbral_fortaleza'],
             'max_sugerencias' => (int) $criterios['max_sugerencias'],
         ];
+    }
+
+    private static function escalaValida($escala): bool
+    {
+        if (!is_array($escala) || count($escala) !== count(self::RESPUESTAS)) return false;
+        foreach (self::RESPUESTAS as $clave => $valor) {
+            if (!array_key_exists($clave, $escala) || $escala[$clave] !== $valor) return false;
+        }
+        return true;
     }
 
     /**
@@ -432,23 +437,23 @@ final class DiagnosticoConfig
             $niveles = $criterios['niveles'] ?? null;
             $nivelesValidos = is_array($niveles) && $niveles !== [];
             if ($nivelesValidos) {
-                $anterior = -1;
+                $limitesVistos = [];
                 foreach ($niveles as $nivelNombre => $limite) {
                     if (! is_string($nivelNombre) || $nivelNombre === '' || ! is_numeric($limite)) {
                         $nivelesValidos = false;
                         break;
                     }
                     $limiteEntero = (int) $limite;
-                    if ($limiteEntero < 0 || $limiteEntero > 100 || $limiteEntero < $anterior) {
+                    if ($limiteEntero < 0 || $limiteEntero > 100 || isset($limitesVistos[$limiteEntero])) {
                         $nivelesValidos = false;
                         break;
                     }
-                    $anterior = $limiteEntero;
+                    $limitesVistos[$limiteEntero] = true;
                 }
             }
             if (
                 ! $nivelesValidos
-                || ($criterios['escala'] ?? null) !== ['si' => 2, 'parcial' => 1, 'no' => 0, 'na' => 0]
+                || ! self::escalaValida($criterios['escala'] ?? null)
                 || ($criterios['excluir_na'] ?? null) !== true
                 || ! is_numeric($criterios['umbral_fortaleza'] ?? null)
                 || (int) $criterios['umbral_fortaleza'] < 0 || (int) $criterios['umbral_fortaleza'] > 100

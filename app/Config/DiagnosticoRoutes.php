@@ -18,6 +18,8 @@ $routes->group('diagnostico/admin', ['filter'=>'diagnosticoAdmin'], static funct
     $routes->get('justificaciones/datos', 'DiagnosticoAdmin::justificacionesDatos');
     $routes->post('validar/(:num)', 'DiagnosticoAdmin::validar/$1', ['filter'=>'csrf']);
     $routes->get('territorio', 'DiagnosticoAdmin::territorio');
+    $routes->get('estadisticas', 'DiagnosticoAdminEstadisticas::index');
+    $routes->get('estadisticas/datos', 'DiagnosticoAdminEstadisticas::datos');
     $routes->post('salir', 'DiagnosticoAdmin::salir', ['filter'=>'csrf']);
 
     // Módulo de cuestionarios y control de versiones.

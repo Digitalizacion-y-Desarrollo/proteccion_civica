@@ -10,6 +10,19 @@ require_once __DIR__ . '/../_support/DiagnosticoTestSeed.php';
 
 final class DiagnosticoVersionesTest extends CIUnitTestCase
 {
+    public function testCriteriosAceptanClavesReordenadasSinAlterarLaEscala(): void
+    {
+        $criterios = DiagnosticoConfig::criteriosActuales();
+        $criterios['escala'] = ['na' => 0, 'no' => 0, 'si' => 2, 'parcial' => 1];
+        $criterios['niveles'] = ['Avanzado' => 90, 'Intermedio' => 75, 'Bajo' => 50, 'Crítico' => 25];
+        $normalizados = DiagnosticoConfig::normalizarCriterios($criterios);
+        $this->assertSame(DiagnosticoConfig::criteriosActuales(), $normalizados);
+        $this->assertSame('Bajo', \App\Libraries\DiagnosticoCalculo::nivel(4, 10, $criterios));
+        $criterios['escala']['si'] = '2';
+        $this->expectException(InvalidArgumentException::class);
+        DiagnosticoConfig::validarCriteriosEntrada($criterios);
+    }
+
     public function testPublicacionDuplicacionConcurrenciaYExportacion(): void
     {
         $db = db_connect();

@@ -31,6 +31,7 @@ $tipoEtiqueta = strtoupper((string) ($config['tipo'] ?? 'provisional')) === 'OFI
             <?php endif; ?>
         </div>
     </header>
+    <?= view('diagnostico/_logos') ?>
     <main class="container-xl py-4 py-lg-5">
         <?php if ($preview): ?>
             <div class="alert alert-warning" role="status"><strong>Vista previa administrativa.</strong> Estás revisando una versión del cuestionario sin publicar. La interacción es de prueba: no se guardan respuestas ni se crean encuestas y el envío está deshabilitado.</div>

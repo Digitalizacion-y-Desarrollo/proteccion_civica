@@ -95,6 +95,7 @@ final class DiagnosticoCalculo
         $niveles = is_array($criterios['niveles'] ?? null)
             ? $criterios['niveles']
             : DiagnosticoCriterios::NIVELES;
+        asort($niveles, SORT_NUMERIC);
         foreach ($niveles as $nivel => $limite) {
             if ($porcentaje <= (float) $limite) {
                 return (string) $nivel;

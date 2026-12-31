@@ -73,6 +73,9 @@ try {
 
     await test('inicio de sesión y catálogo AJAX', async () => {
         await page.goto(`${origin}/diagnostico`);
+        assert.equal(await page.locator('.institutional-logos img').count(), 2);
+        assert.equal(await page.locator('.institutional-logos img').evaluateAll(images =>
+            images.every(image => image.complete && image.naturalWidth > 0)), true);
         await page.locator('#usuario').fill('aplicante_navegador');
         await page.locator('#password').fill(appPassword);
         await page.getByRole('button', { name: 'Ingresar al cuestionario' }).click();
@@ -82,6 +85,7 @@ try {
             throw new Error(`login en ${page.url()}: ${(await page.locator('body').innerText()).slice(0, 350)}; servidor: ${serverErrors.slice(-500)}`);
         }
         await page.locator('#estado').selectOption('01');
+        assert.equal(await page.locator('.institutional-logos img').count(), 2);
         await page.locator('#municipio option[value="01001"]').waitFor({ state: 'attached' });
         await page.locator('#municipio').selectOption('01001');
         assert.ok((await page.locator('#presidente_municipal').inputValue()).length > 3);
@@ -187,6 +191,7 @@ try {
         await page.locator('#password').fill(adminPassword);
         await page.getByRole('button', { name: 'Ingresar al concentrado' }).click();
         await page.waitForURL(/\/(?:index\.php\/)?diagnostico\/admin$/);
+        assert.equal(await page.locator('.institutional-logos img').count(), 2);
         await page.locator('#admin-rows a').first().waitFor();
         assert.match(await page.locator('#list-count').textContent(), /^1 encuestas$/);
         await page.locator('#territory-rows tr').first().waitFor();
@@ -248,6 +253,20 @@ try {
         await preview.close();
         await page.reload();
         assert.equal(await page.locator('#componente-titulo').inputValue(), 'Componente de prueba');
+    });
+    await test('estadísticas administrativas y filtros', async () => {
+        await page.goto(`${origin}/diagnostico/admin/estadisticas`);
+        await page.waitForFunction(() => !document.querySelector('#est-contenido').hidden);
+        assert.match(await page.locator('#est-participacion').innerText(), /Encuestas contestadas\s*1/);
+        assert.match(await page.locator('#est-cumplimiento').innerText(), /Cumplimiento agregado ponderado/);
+        await page.locator('#est-estado').selectOption('01');
+        await page.locator('#est-municipio option[value="01001"]').waitFor({ state: 'attached' });
+        await page.locator('#est-municipio').selectOption('01001');
+        await page.getByRole('button', { name: 'Aplicar filtros' }).click();
+        await page.waitForFunction(() => document.querySelector('#est-estado-carga').textContent.includes('2 filtros'));
+        await page.setViewportSize({ width: 390, height: 844 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
+        await page.setViewportSize({ width: 1280, height: 800 });
     });
     await test('sin errores de JavaScript en el navegador', async () => {
         assert.deepEqual(pageErrors, []);

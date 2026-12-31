@@ -19,6 +19,7 @@
             <form method="post" action="<?= esc(site_url('diagnostico/salir'), 'attr') ?>"><?= csrf_field() ?><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
         </div>
     </header>
+    <?= view('diagnostico/_logos') ?>
     <main class="container-xl py-5">
         <section class="panel mx-auto text-center" style="max-width:720px" role="status">
             <div class="eyebrow text-muted">INSTRUMENTO NO DISPONIBLE</div>
