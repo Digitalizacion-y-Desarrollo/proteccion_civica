@@ -1,0 +1,47 @@
+Diagnostico Admin Access
+ [x] Aplicante no accede al modulo administrativo
+ [x] Confirmacion no expone resultados
+ [x] Consultas administrativas responden con sesion independiente
+ [x] Validacion administrativa no modifica puntos
+
+Diagnostico Auth
+ [x] Credenciales separadas y acceso aplicante
+ [x] Credenciales separadas y acceso administrador
+ [x] Rutas requieren sesion correspondiente
+ [x] Csrf bloquea inicio de sesion y validacion sin token
+
+Diagnostico Calculo
+ [x] Calcula resultados y excluye no aplica
+ [x] Rechaza preguntas y justificaciones manipuladas
+ [x] Clasifica con porcentaje sin redondear
+ [x] Sugerencias son deterministas y sin duplicados
+ [x] Global usa suma ponderada y cuestionario variable
+ [x] No aplica en todos los bloques devuelve porcentaje nulo
+ [x] No acepta justificacion vacia o manipulada
+ [x] Nivel usa valor sin redondear en cada limite
+ [x] Sugerencias aplican umbral y limite de tres
+
+Diagnostico Guardar Validation
+ [x] Rechaza capturas manipuladas sin guardar filas
+ [x] Revierte encuesta cuando falla insercion de componentes
+
+Diagnostico Registro
+ [x] Guarda concentrado sin exponer resultados y evita duplicados
+
+Diagnostico Territorio
+ [x] Carga catalogos de todas las entidades
+ [x] Ruta devuelve municipios al formulario autorizado
+ [x] Catalogo rechaza entidad desconocida y conserva claves
+ [x] Formulario incluye scope de borrador y ruta protege el token
+
+Example Database
+ [x] Model find all
+ [x] Soft delete leaves row
+
+Example Session
+ [x] Session simple
+
+Health
+ [x] Is defined app path
+ [x] Base url has been set
+

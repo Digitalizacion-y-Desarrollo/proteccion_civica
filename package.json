@@ -1,0 +1,16 @@
+{
+  "name": "proteccion-civica",
+  "private": true,
+  "scripts": {
+    "build:assets": "node scripts/copy-assets.js",
+    "postinstall": "npm run build:assets",
+    "test:browser": "node tests/browser/run.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "jquery": "^3.8.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

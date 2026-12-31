@@ -1,0 +1,505 @@
+{
+  "version": "provisional-1",
+  "bloques": [
+    {
+      "clave": "marco_normativo",
+      "titulo": "Marco normativo",
+      "preguntas": [
+        {
+          "id": "p001",
+          "texto": "¿Cuenta con Bando Municipal vigente?"
+        },
+        {
+          "id": "p002",
+          "texto": "¿Cuenta con Reglamento de Justicia Cívica aprobado?"
+        },
+        {
+          "id": "p003",
+          "texto": "¿Está armonizado con la legislación estatal aplicable?"
+        },
+        {
+          "id": "p004",
+          "texto": "¿Establece atribuciones del juez cívico?"
+        },
+        {
+          "id": "p005",
+          "texto": "¿Regula el procedimiento de infracciones administrativas?"
+        },
+        {
+          "id": "p006",
+          "texto": "¿Regula conflictos comunitarios?"
+        },
+        {
+          "id": "p007",
+          "texto": "¿Contempla mecanismos alternativos de solución de controversias?"
+        },
+        {
+          "id": "p008",
+          "texto": "¿Establece sanciones administrativas?"
+        },
+        {
+          "id": "p009",
+          "texto": "¿Contempla medidas para mejorar la convivencia cotidiana?"
+        },
+        {
+          "id": "p010",
+          "texto": "¿Reconoce derechos y garantías de probables infractores?"
+        },
+        {
+          "id": "p011",
+          "texto": "¿Establece recursos para impugnar resoluciones?"
+        },
+        {
+          "id": "p012",
+          "texto": "¿Está publicada y accesible la normativa?"
+        }
+      ]
+    },
+    {
+      "clave": "organizacion_personal",
+      "titulo": "Organización y personal",
+      "preguntas": [
+        {
+          "id": "p013",
+          "texto": "¿Existe un área coordinadora de Justicia Cívica?"
+        },
+        {
+          "id": "p014",
+          "texto": "¿El juzgado tiene autonomía decisoria?"
+        },
+        {
+          "id": "p015",
+          "texto": "¿Existe organigrama actualizado?"
+        },
+        {
+          "id": "p016",
+          "texto": "¿Hay suficientes jueces cívicos?"
+        },
+        {
+          "id": "p017",
+          "texto": "¿Cuenta con secretarios cívicos?"
+        },
+        {
+          "id": "p018",
+          "texto": "¿Cuenta con facilitadores?"
+        },
+        {
+          "id": "p019",
+          "texto": "¿Dispone de personal médico?"
+        },
+        {
+          "id": "p020",
+          "texto": "¿Dispone de personal de psicología?"
+        },
+        {
+          "id": "p021",
+          "texto": "¿Cuenta con policías custodios?"
+        },
+        {
+          "id": "p022",
+          "texto": "¿Cuenta con personal administrativo?"
+        },
+        {
+          "id": "p023",
+          "texto": "¿El personal cumple los perfiles profesionales?"
+        },
+        {
+          "id": "p024",
+          "texto": "¿Existe capacitación inicial y continua?"
+        },
+        {
+          "id": "p025",
+          "texto": "¿Se capacita en derechos humanos, justicia restaurativa y grupos vulnerables?"
+        },
+        {
+          "id": "p026",
+          "texto": "¿Se evalúa periódicamente el desempeño?"
+        },
+        {
+          "id": "p027",
+          "texto": "¿Tiene presupuesto identificado?"
+        }
+      ]
+    },
+    {
+      "clave": "infraestructura",
+      "titulo": "Infraestructura",
+      "preguntas": [
+        {
+          "id": "p028",
+          "texto": "¿Existen instalaciones específicas para Justicia Cívica?"
+        },
+        {
+          "id": "p029",
+          "texto": "¿Hay salas adecuadas para audiencias públicas?"
+        },
+        {
+          "id": "p030",
+          "texto": "¿Hay espacios de mediación y conciliación?"
+        },
+        {
+          "id": "p031",
+          "texto": "¿Hay espacio de evaluación médica?"
+        },
+        {
+          "id": "p032",
+          "texto": "¿Hay espacio de evaluación psicológica?"
+        },
+        {
+          "id": "p033",
+          "texto": "¿Hay áreas de aseguramiento separadas por sexo?"
+        },
+        {
+          "id": "p034",
+          "texto": "¿Hay espacios diferenciados para adolescentes?"
+        },
+        {
+          "id": "p035",
+          "texto": "¿Hay accesibilidad para personas con discapacidad?"
+        },
+        {
+          "id": "p036",
+          "texto": "¿Existen condiciones adecuadas de higiene y ventilación?"
+        },
+        {
+          "id": "p037",
+          "texto": "¿Hay sistemas de videograbación?"
+        },
+        {
+          "id": "p038",
+          "texto": "¿Hay equipos informáticos y conectividad?"
+        },
+        {
+          "id": "p039",
+          "texto": "¿Existen condiciones de seguridad y vigilancia?"
+        },
+        {
+          "id": "p040",
+          "texto": "¿Hay señalización adecuada?"
+        }
+      ]
+    },
+    {
+      "clave": "funcionamiento_protocolos",
+      "titulo": "Funcionamiento y protocolos",
+      "preguntas": [
+        {
+          "id": "p041",
+          "texto": "¿Existe protocolo de remisión de probables infractores?"
+        },
+        {
+          "id": "p042",
+          "texto": "¿Existe protocolo de atención a niñas, niños y adolescentes?"
+        },
+        {
+          "id": "p043",
+          "texto": "¿Existe protocolo de atención de violencia de género?"
+        },
+        {
+          "id": "p044",
+          "texto": "¿Existe protocolo para personas con discapacidad?"
+        },
+        {
+          "id": "p045",
+          "texto": "¿Existe protocolo de atención a pueblos indígenas?"
+        },
+        {
+          "id": "p046",
+          "texto": "¿Existe procedimiento de canalización de posibles delitos?"
+        },
+        {
+          "id": "p047",
+          "texto": "¿Se utiliza el Informe Policial Homologado?"
+        },
+        {
+          "id": "p048",
+          "texto": "¿Se realiza evaluación médica cuando corresponde?"
+        },
+        {
+          "id": "p049",
+          "texto": "¿Se aplica evaluación psicosocial?"
+        },
+        {
+          "id": "p050",
+          "texto": "¿Existen manuales de operación y organización?"
+        },
+        {
+          "id": "p051",
+          "texto": "¿Se capacita a la policía en proximidad y resolución de conflictos?"
+        },
+        {
+          "id": "p052",
+          "texto": "¿Existe coordinación entre policía, juzgado y otras instituciones?"
+        }
+      ]
+    },
+    {
+      "clave": "audiencias_debido_proceso",
+      "titulo": "Audiencias y debido proceso",
+      "preguntas": [
+        {
+          "id": "p053",
+          "texto": "¿Se realizan audiencias públicas y orales?"
+        },
+        {
+          "id": "p054",
+          "texto": "¿Se garantiza la imparcialidad del juez?"
+        },
+        {
+          "id": "p055",
+          "texto": "¿Se informa el motivo de la presentación?"
+        },
+        {
+          "id": "p056",
+          "texto": "¿Se garantiza declarar y presentar pruebas?"
+        },
+        {
+          "id": "p057",
+          "texto": "¿Participa el primer respondiente cuando corresponde?"
+        },
+        {
+          "id": "p058",
+          "texto": "¿El juez dispone de informes y evaluaciones pertinentes?"
+        },
+        {
+          "id": "p059",
+          "texto": "¿Se fundamentan y motivan las resoluciones?"
+        },
+        {
+          "id": "p060",
+          "texto": "¿Se informa sobre medios de impugnación?"
+        },
+        {
+          "id": "p061",
+          "texto": "¿Existe mecanismo de quejas contra el personal?"
+        },
+        {
+          "id": "p062",
+          "texto": "¿Se videograban y resguardan las audiencias conforme a normativa?"
+        },
+        {
+          "id": "p063",
+          "texto": "¿Se protege la dignidad e integridad de las personas?"
+        },
+        {
+          "id": "p064",
+          "texto": "¿Se registra el resultado de cada audiencia?"
+        }
+      ]
+    },
+    {
+      "clave": "mecanismos_alternativos",
+      "titulo": "Mecanismos alternativos",
+      "preguntas": [
+        {
+          "id": "p065",
+          "texto": "¿Se ofrecen servicios de mediación y conciliación?"
+        },
+        {
+          "id": "p066",
+          "texto": "¿Hay facilitadores capacitados o certificados?"
+        },
+        {
+          "id": "p067",
+          "texto": "¿Existen espacios apropiados?"
+        },
+        {
+          "id": "p068",
+          "texto": "¿Se garantiza voluntariedad y confidencialidad?"
+        },
+        {
+          "id": "p069",
+          "texto": "¿Se registran acuerdos?"
+        },
+        {
+          "id": "p070",
+          "texto": "¿Se aprueban convenios cuando corresponde?"
+        },
+        {
+          "id": "p071",
+          "texto": "¿Se da seguimiento al cumplimiento de acuerdos?"
+        },
+        {
+          "id": "p072",
+          "texto": "¿Existen estadísticas de conflictos resueltos?"
+        }
+      ]
+    },
+    {
+      "clave": "sanciones_seguimiento",
+      "titulo": "Sanciones y seguimiento",
+      "preguntas": [
+        {
+          "id": "p073",
+          "texto": "¿Existe tabulador de sanciones?"
+        },
+        {
+          "id": "p074",
+          "texto": "¿Se consideran agravantes y atenuantes?"
+        },
+        {
+          "id": "p075",
+          "texto": "¿Se consideran las características de la falta y la persona?"
+        },
+        {
+          "id": "p076",
+          "texto": "¿Se contempla trabajo a favor de la comunidad?"
+        },
+        {
+          "id": "p077",
+          "texto": "¿Existe catálogo de medidas para mejorar la convivencia?"
+        },
+        {
+          "id": "p078",
+          "texto": "¿Se ofrecen medidas terapéuticas o reeducativas?"
+        },
+        {
+          "id": "p079",
+          "texto": "¿Existen convenios con instituciones especializadas?"
+        },
+        {
+          "id": "p080",
+          "texto": "¿Se canaliza según factores de riesgo?"
+        },
+        {
+          "id": "p081",
+          "texto": "¿Existe área de supervisión de sanciones?"
+        },
+        {
+          "id": "p082",
+          "texto": "¿Se documenta el cumplimiento de medidas?"
+        },
+        {
+          "id": "p083",
+          "texto": "¿Se revisan resultados en reuniones con la policía?"
+        }
+      ]
+    },
+    {
+      "clave": "sistemas_informacion",
+      "titulo": "Sistemas de información",
+      "preguntas": [
+        {
+          "id": "p084",
+          "texto": "¿Existe registro actualizado de probables infractores e infractores?"
+        },
+        {
+          "id": "p085",
+          "texto": "¿Se registran infracciones por tipo?"
+        },
+        {
+          "id": "p086",
+          "texto": "¿Se identifican reincidencias?"
+        },
+        {
+          "id": "p087",
+          "texto": "¿Existe sistema informático de gestión de casos?"
+        },
+        {
+          "id": "p088",
+          "texto": "¿Se cumplen obligaciones aplicables del Registro Nacional de Detenciones?"
+        },
+        {
+          "id": "p089",
+          "texto": "¿Se registran sanciones impuestas?"
+        },
+        {
+          "id": "p090",
+          "texto": "¿Se documentan canalizaciones y resultados?"
+        },
+        {
+          "id": "p091",
+          "texto": "¿Se generan informes estadísticos periódicos?"
+        },
+        {
+          "id": "p092",
+          "texto": "¿Existen mecanismos de protección de datos personales?"
+        },
+        {
+          "id": "p093",
+          "texto": "¿Se usa la información para mejorar decisiones?"
+        }
+      ]
+    },
+    {
+      "clave": "justicia_itinerante",
+      "titulo": "Justicia itinerante",
+      "preguntas": [
+        {
+          "id": "p094",
+          "texto": "¿Se identifican comunidades con dificultades de acceso?"
+        },
+        {
+          "id": "p095",
+          "texto": "¿Existe programa de Justicia Cívica itinerante?"
+        },
+        {
+          "id": "p096",
+          "texto": "¿Hay personal habilitado para prestar servicios itinerantes?"
+        },
+        {
+          "id": "p097",
+          "texto": "¿Existe coordinación con autoridades auxiliares y comunidad?"
+        },
+        {
+          "id": "p098",
+          "texto": "¿Se informa anticipadamente sobre servicios itinerantes?"
+        },
+        {
+          "id": "p099",
+          "texto": "¿Se registran actuaciones itinerantes?"
+        },
+        {
+          "id": "p100",
+          "texto": "¿Se evalúa cobertura territorial?"
+        }
+      ]
+    },
+    {
+      "clave": "monitoreo_participacion",
+      "titulo": "Monitoreo y participación",
+      "preguntas": [
+        {
+          "id": "p101",
+          "texto": "¿Existen indicadores de gestión y resultados?"
+        },
+        {
+          "id": "p102",
+          "texto": "¿Se mide el tiempo promedio de atención?"
+        },
+        {
+          "id": "p103",
+          "texto": "¿Se monitorea la reincidencia?"
+        },
+        {
+          "id": "p104",
+          "texto": "¿Se evalúa cumplimiento de sanciones?"
+        },
+        {
+          "id": "p105",
+          "texto": "¿Se publican informes de desempeño?"
+        },
+        {
+          "id": "p106",
+          "texto": "¿Existen mecanismos de quejas ciudadanas?"
+        },
+        {
+          "id": "p107",
+          "texto": "¿Se difunden los servicios de Justicia Cívica?"
+        },
+        {
+          "id": "p108",
+          "texto": "¿Participan comités vecinales y organizaciones?"
+        },
+        {
+          "id": "p109",
+          "texto": "¿Existen campañas de cultura de la legalidad?"
+        },
+        {
+          "id": "p110",
+          "texto": "¿Se utilizan evaluaciones para planes de mejora?"
+        }
+      ]
+    }
+  ]
+}

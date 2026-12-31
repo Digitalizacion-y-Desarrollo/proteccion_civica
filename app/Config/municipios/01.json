@@ -1,0 +1,15 @@
+{
+  "datos": [
+    { "cvegeo": "01001", "nomgeo": "Aguascalientes" },
+    { "cvegeo": "01002", "nomgeo": "Asientos" },
+    { "cvegeo": "01003", "nomgeo": "Calvillo" },
+    { "cvegeo": "01004", "nomgeo": "Cosío" },
+    { "cvegeo": "01005", "nomgeo": "Jesús María" },
+    { "cvegeo": "01006", "nomgeo": "Pabellón de Arteaga" },
+    { "cvegeo": "01007", "nomgeo": "Rincón de Romos" },
+    { "cvegeo": "01008", "nomgeo": "San José de Gracia" },
+    { "cvegeo": "01009", "nomgeo": "Tepezalá" },
+    { "cvegeo": "01010", "nomgeo": "El Llano" },
+    { "cvegeo": "01011", "nomgeo": "San Francisco de los Romo" }
+  ]
+}

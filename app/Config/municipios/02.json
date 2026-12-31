@@ -1,0 +1,11 @@
+{
+  "datos": [
+    { "cvegeo": "02001", "nomgeo": "Ensenada" },
+    { "cvegeo": "02002", "nomgeo": "Mexicali" },
+    { "cvegeo": "02003", "nomgeo": "Tecate" },
+    { "cvegeo": "02004", "nomgeo": "Tijuana" },
+    { "cvegeo": "02005", "nomgeo": "Playas de Rosarito" },
+    { "cvegeo": "02006", "nomgeo": "San Quintín" },
+    { "cvegeo": "02007", "nomgeo": "San Felipe" }
+  ]
+}

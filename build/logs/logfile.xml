@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\wamp64\www\proteccion_civica\phpunit.dist.xml" tests="29" assertions="5178" errors="0" failures="0" skipped="0" time="1.031663">
+    <testsuite name="App" tests="29" assertions="5178" errors="0" failures="0" skipped="0" time="1.031663">
+      <testsuite name="ExampleDatabaseTest" file="C:\wamp64\www\proteccion_civica\tests\database\ExampleDatabaseTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.075877">
+        <testcase name="testModelFindAll" file="C:\wamp64\www\proteccion_civica\tests\database\ExampleDatabaseTest.php" line="17" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="1" time="0.060487"/>
+        <testcase name="testSoftDeleteLeavesRow" file="C:\wamp64\www\proteccion_civica\tests\database\ExampleDatabaseTest.php" line="28" class="ExampleDatabaseTest" classname="ExampleDatabaseTest" assertions="2" time="0.015390"/>
+      </testsuite>
+      <testsuite name="ExampleSessionTest" file="C:\wamp64\www\proteccion_civica\tests\session\ExampleSessionTest.php" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.002137">
+        <testcase name="testSessionSimple" file="C:\wamp64\www\proteccion_civica\tests\session\ExampleSessionTest.php" line="10" class="ExampleSessionTest" classname="ExampleSessionTest" assertions="1" time="0.002137"/>
+      </testsuite>
+      <testsuite name="DiagnosticoAdminAccessTest" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAdminAccessTest.php" tests="4" assertions="32" errors="0" failures="0" skipped="0" time="0.106016">
+        <testcase name="testAplicanteNoAccedeAlModuloAdministrativo" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAdminAccessTest.php" line="12" class="DiagnosticoAdminAccessTest" classname="DiagnosticoAdminAccessTest" assertions="2" time="0.040114"/>
+        <testcase name="testConfirmacionNoExponeResultados" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAdminAccessTest.php" line="23" class="DiagnosticoAdminAccessTest" classname="DiagnosticoAdminAccessTest" assertions="4" time="0.004795"/>
+        <testcase name="testConsultasAdministrativasRespondenConSesionIndependiente" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAdminAccessTest.php" line="39" class="DiagnosticoAdminAccessTest" classname="DiagnosticoAdminAccessTest" assertions="19" time="0.039630"/>
+        <testcase name="testValidacionAdministrativaNoModificaPuntos" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAdminAccessTest.php" line="95" class="DiagnosticoAdminAccessTest" classname="DiagnosticoAdminAccessTest" assertions="7" time="0.021476"/>
+      </testsuite>
+      <testsuite name="DiagnosticoAuthTest" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAuthTest.php" tests="4" assertions="21" errors="0" failures="0" skipped="0" time="0.630765">
+        <testcase name="testCredencialesSeparadasYAccesoAplicante" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAuthTest.php" line="33" class="DiagnosticoAuthTest" classname="DiagnosticoAuthTest" assertions="6" time="0.181647"/>
+        <testcase name="testCredencialesSeparadasYAccesoAdministrador" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAuthTest.php" line="48" class="DiagnosticoAuthTest" classname="DiagnosticoAuthTest" assertions="6" time="0.183635"/>
+        <testcase name="testRutasRequierenSesionCorrespondiente" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAuthTest.php" line="63" class="DiagnosticoAuthTest" classname="DiagnosticoAuthTest" assertions="5" time="0.131250"/>
+        <testcase name="testCsrfBloqueaInicioDeSesionYValidacionSinToken" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoAuthTest.php" line="73" class="DiagnosticoAuthTest" classname="DiagnosticoAuthTest" assertions="4" time="0.134234"/>
+      </testsuite>
+      <testsuite name="DiagnosticoCalculoTest" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" tests="9" assertions="47" errors="0" failures="0" skipped="0" time="0.022765">
+        <testcase name="testCalculaResultadosYExcluyeNoAplica" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="13" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="8" time="0.001975"/>
+        <testcase name="testRechazaPreguntasYJustificacionesManipuladas" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="26" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="4" time="0.003153"/>
+        <testcase name="testClasificaConPorcentajeSinRedondear" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="43" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="7" time="0.002044"/>
+        <testcase name="testSugerenciasSonDeterministasYSinDuplicados" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="54" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="2" time="0.002151"/>
+        <testcase name="testGlobalUsaSumaPonderadaYCuestionarioVariable" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="68" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="7" time="0.002484"/>
+        <testcase name="testNoAplicaEnTodosLosBloquesDevuelvePorcentajeNulo" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="86" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="4" time="0.003132"/>
+        <testcase name="testNoAceptaJustificacionVaciaOManipulada" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="96" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="4" time="0.003259"/>
+        <testcase name="testNivelUsaValorSinRedondearEnCadaLimite" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="109" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="9" time="0.002543"/>
+        <testcase name="testSugerenciasAplicanUmbralYLimiteDeTres" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoCalculoTest.php" line="122" class="DiagnosticoCalculoTest" classname="DiagnosticoCalculoTest" assertions="2" time="0.002022"/>
+      </testsuite>
+      <testsuite name="DiagnosticoGuardarValidationTest" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoGuardarValidationTest.php" tests="2" assertions="26" errors="0" failures="0" skipped="0" time="0.073012">
+        <testcase name="testRechazaCapturasManipuladasSinGuardarFilas" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoGuardarValidationTest.php" line="49" class="DiagnosticoGuardarValidationTest" classname="DiagnosticoGuardarValidationTest" assertions="24" time="0.054855"/>
+        <testcase name="testRevierteEncuestaCuandoFallaInsercionDeComponentes" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoGuardarValidationTest.php" line="71" class="DiagnosticoGuardarValidationTest" classname="DiagnosticoGuardarValidationTest" assertions="2" time="0.018157"/>
+      </testsuite>
+      <testsuite name="DiagnosticoRegistroTest" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoRegistroTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="0.018797">
+        <testcase name="testGuardaConcentradoSinExponerResultadosYEvitaDuplicados" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoRegistroTest.php" line="12" class="DiagnosticoRegistroTest" classname="DiagnosticoRegistroTest" assertions="9" time="0.018797"/>
+      </testsuite>
+      <testsuite name="DiagnosticoTerritorioTest" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoTerritorioTest.php" tests="4" assertions="5036" errors="0" failures="0" skipped="0" time="0.097287">
+        <testcase name="testCargaCatalogosDeTodasLasEntidades" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoTerritorioTest.php" line="11" class="DiagnosticoTerritorioTest" classname="DiagnosticoTerritorioTest" assertions="5024" time="0.036142"/>
+        <testcase name="testRutaDevuelveMunicipiosAlFormularioAutorizado" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoTerritorioTest.php" line="34" class="DiagnosticoTerritorioTest" classname="DiagnosticoTerritorioTest" assertions="3" time="0.007674"/>
+        <testcase name="testCatalogoRechazaEntidadDesconocidaYConservaClaves" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoTerritorioTest.php" line="45" class="DiagnosticoTerritorioTest" classname="DiagnosticoTerritorioTest" assertions="5" time="0.012705"/>
+        <testcase name="testFormularioIncluyeScopeDeBorradorYRutaProtegeElToken" file="C:\wamp64\www\proteccion_civica\tests\unit\DiagnosticoTerritorioTest.php" line="56" class="DiagnosticoTerritorioTest" classname="DiagnosticoTerritorioTest" assertions="4" time="0.040766"/>
+      </testsuite>
+      <testsuite name="HealthTest" file="C:\wamp64\www\proteccion_civica\tests\unit\HealthTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.005007">
+        <testcase name="testIsDefinedAppPath" file="C:\wamp64\www\proteccion_civica\tests\unit\HealthTest.php" line="12" class="HealthTest" classname="HealthTest" assertions="1" time="0.002154"/>
+        <testcase name="testBaseUrlHasBeenSet" file="C:\wamp64\www\proteccion_civica\tests\unit\HealthTest.php" line="17" class="HealthTest" classname="HealthTest" assertions="2" time="0.002853"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>
