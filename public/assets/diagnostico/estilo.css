@@ -14,6 +14,19 @@
     object-fit: contain;
     max-width: 100%;
 }
+.institutional-conferencia {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-width: 0;
+}
+.institutional-conferencia-nombre {
+    max-width: 190px;
+    color: var(--verde);
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
 .institutional-logo-conferencia {
     width: 68px;
     height: 68px;
@@ -28,7 +41,9 @@
     margin-bottom: 1.25rem;
 }
 @media (max-width: 575px) {
+    .institutional-logos { flex-wrap: wrap; }
     .institutional-logo-conferencia { width: 54px; height: 54px; flex-basis: 54px; }
+    .institutional-conferencia-nombre { max-width: 155px; font-size: .72rem; }
     .institutional-logo-secretariado { width: min(230px, 58vw); max-height: 54px; }
 }
 /* Guardado automático */
